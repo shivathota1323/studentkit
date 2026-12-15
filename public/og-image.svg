@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080B14"/>
+      <stop offset="55%" stop-color="#101625"/>
+      <stop offset="100%" stop-color="#0B1324"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="120" y1="120" x2="540" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="960" cy="315" r="210" fill="url(#accent)" fill-opacity="0.14"/>
+  <circle cx="960" cy="315" r="145" stroke="#818CF8" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M960 205L1065 260L960 315L855 260L960 205Z" fill="#818CF8"/>
+  <path d="M855 290L960 345L1065 290V365L960 420L855 365V290Z" fill="#22D3EE" fill-opacity="0.85"/>
+  <text x="96" y="210" fill="#818CF8" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" letter-spacing="3">STUDENTKIT PWA</text>
+  <text x="96" y="295" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800">Your Entire Student Life.</text>
+  <text x="96" y="370" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800">One Powerful App.</text>
+  <text x="96" y="445" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="28">10 Integrated Tools • Offline-Ready • Private • Free Forever</text>
+</svg>

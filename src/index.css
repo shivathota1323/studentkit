@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --sk-bg: #f8fafc;
+    --sk-surface: #ffffff;
+    --sk-surface-muted: #f1f5f9;
+    --sk-border: #e2e8f0;
+    --sk-text: #0f172a;
+    --sk-text-muted: #475569;
+    --sk-primary: #4f46e5;
+    --sk-secondary: #0d9488;
+    --sk-success: #16a34a;
+    --sk-warning: #d97706;
+    --sk-error: #dc2626;
+  }
+
+  .dark {
+    --sk-bg: #080b14;
+    --sk-surface: #101625;
+    --sk-surface-muted: #172036;
+    --sk-border: #1e293b;
+    --sk-text: #f8fafc;
+    --sk-text-muted: #94a3b8;
+    --sk-primary: #818cf8;
+    --sk-secondary: #22d3ee;
+    --sk-success: #34d399;
+    --sk-warning: #fbbf24;
+    --sk-error: #f87171;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--sk-bg);
+    color: var(--sk-text);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--sk-bg);
+    color: var(--sk-text);
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--sk-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.sk-card {
+  background-color: var(--sk-surface);
+  border: 1px solid var(--sk-border);
+  border-radius: 1rem;
+}
+
+.sk-safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* 3D Flashcard Flip */
+.sk-perspective {
+  perspective: 1200px;
+}
+.sk-preserve-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sk-backface-hidden {
+  backface-visibility: hidden;
+}
+.sk-rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Print optimization for Resume & Academic Summary */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
