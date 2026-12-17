@@ -1,11 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowDown, ArrowRight, Check, Compass, Download, Sparkles } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  Compass,
+  Download,
+  Github,
+  Lock,
+  Sparkles,
+  Zap,
+} from 'lucide-react';
 import { TOOLS_META } from '@/constants/tools';
 import { useApp } from '@/context/AppContext';
 import { ExploreSceneCanvas } from '@/components/three/ExploreSceneCanvas';
+import { BrandLogo } from '@/components/common/BrandLogo';
 import type { SceneKey } from '@/components/three/proceduralModels';
 import { PwaInstallModal } from '@/components/common/PwaInstallModal';
+
+const HERO_STATS = [
+  { icon: Zap, value: '10', label: 'Integrated tools' },
+  { icon: Lock, value: '100%', label: 'Offline & private' },
+  { icon: BadgeCheck, value: '₹0', label: 'Free forever' },
+  { icon: Sparkles, value: '0', label: 'Ads & tracking' },
+] as const;
 
 export const ExplorePage: React.FC = () => {
   const { isInstalledStandalone, canNativeInstall, triggerInstallPrompt, saveExploreScroll, consumeExploreScroll } =
@@ -95,10 +114,10 @@ export const ExplorePage: React.FC = () => {
           type="button"
           onClick={() => scrollToChapter('hero')}
           aria-label="Jump to Hero"
-          className={`flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+          className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-bold backdrop-blur-md transition-all duration-300 ${
             activeScene === 'hero'
-              ? 'bg-indigo-600 text-white shadow-md'
-              : 'bg-white/80 text-slate-500 hover:text-slate-900 dark:bg-slate-900/80 dark:text-slate-400'
+              ? 'sk-btn-primary min-w-16 justify-center text-white shadow-lg'
+              : 'sk-glass text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300'
           }`}
         >
           <span>Top</span>
@@ -109,11 +128,17 @@ export const ExplorePage: React.FC = () => {
             type="button"
             onClick={() => scrollToChapter(tool.id)}
             aria-label={`Jump to ${tool.number} ${tool.shortName}`}
-            className={`flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+            title={tool.shortName}
+            className={`flex items-center justify-center rounded-full px-3 py-1.5 text-[11px] font-bold backdrop-blur-md transition-all duration-300 ${
               activeScene === tool.id
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'bg-white/75 text-slate-500 hover:bg-white hover:text-slate-900 dark:bg-slate-900/75 dark:text-slate-400 dark:hover:bg-slate-800'
+                ? 'sk-btn-primary min-w-11 text-white shadow-lg'
+                : 'sk-glass text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300'
             }`}
+            style={
+              activeScene === tool.id && !activeScene.startsWith('hero')
+                ? { backgroundImage: `linear-gradient(135deg, ${tool.accentHex}, ${tool.accentHex}bb)` }
+                : undefined
+            }
           >
             <span>{tool.number}</span>
           </button>
@@ -130,31 +155,55 @@ export const ExplorePage: React.FC = () => {
               ref={setSectionRef('hero')}
               className="flex min-h-[calc(100dvh-4.5rem)] flex-col justify-center py-12"
             >
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-bold text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300">
-                <Sparkles className="h-3.5 w-3.5" />
+              <div className="sk-fade-up sk-glass inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                <span className="sk-pulse-dot h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.9)]" />
+                <Sparkles className="h-3.5 w-3.5 text-indigo-500" />
                 One digital study desk. Ten powerful tools.
               </div>
 
-              <h1 className="font-display mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="font-display sk-fade-up sk-d1 mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
                 Your Entire Student Life.{' '}
-                <span className="text-indigo-600 dark:text-indigo-400">One Powerful App.</span>
+                <span className="sk-grad-text">One Powerful App.</span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+              <p className="sk-fade-up sk-d2 mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
                 Plan your studies, track your progress, manage your academics and achieve more with 10
                 powerful student tools. Private, offline-ready, and completely free.
               </p>
+
+              {/* Stats strip */}
+              <div className="sk-fade-up sk-d3 mt-7 grid max-w-2xl grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {HERO_STATS.map(({ icon: Icon, value, label }) => (
+                  <div
+                    key={label}
+                    className="sk-glass flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5"
+                  >
+                    <span
+                      className="sk-icon-tile h-8 w-8 shrink-0"
+                      style={{ ['--accent' as string]: '#6366f1' }}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm leading-tight font-extrabold">{value}</p>
+                      <p className="text-[10px] leading-tight font-semibold break-words text-slate-500 dark:text-slate-400">
+                        {label}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
 
               {/* Mobile compact 3D preview inside hero */}
               <div className="my-6 h-56 w-full lg:hidden">
                 <ExploreSceneCanvas activeScene={activeScene} scrollProgress={scrollProgress} />
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-3">
+              <div className="sk-fade-up sk-d4 mt-4 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => navigate('/dashboard')}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 hover:bg-indigo-700"
+                  className="sk-btn-primary min-h-12 px-7 py-3 text-sm"
                 >
                   Start Studying
                   <ArrowRight className="h-4 w-4" />
@@ -162,7 +211,7 @@ export const ExplorePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => scrollToChapter('planner')}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-slate-300 px-5 py-3 text-sm font-semibold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+                  className="sk-btn-ghost min-h-12 rounded-2xl px-5 py-3 text-sm"
                 >
                   <Compass className="h-4 w-4" />
                   Explore All Tools
@@ -171,7 +220,7 @@ export const ExplorePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void handleInstall()}
-                    className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-teal-300 bg-teal-50 px-5 py-3 text-sm font-semibold text-teal-800 hover:bg-teal-100 dark:border-teal-900 dark:bg-teal-950/50 dark:text-teal-300"
+                    className="sk-btn-ghost min-h-12 rounded-2xl px-5 py-3 text-sm text-teal-700 dark:text-teal-300"
                   >
                     <Download className="h-4 w-4" />
                     Install App
@@ -182,7 +231,7 @@ export const ExplorePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => scrollToChapter('planner')}
-                className="mt-10 inline-flex w-fit items-center gap-2 text-xs font-semibold text-slate-500 hover:text-indigo-600 dark:text-slate-400"
+                className="sk-fade-up sk-d5 mt-10 inline-flex w-fit items-center gap-2 text-xs font-semibold text-slate-500 transition-colors hover:text-indigo-600 dark:text-slate-400"
               >
                 <ArrowDown className="h-4 w-4 animate-bounce" />
                 Scroll to explore all 10 applications
@@ -190,7 +239,11 @@ export const ExplorePage: React.FC = () => {
             </section>
 
             {/* 10 CHAPTERS */}
-            <div className="relative space-y-6 border-l-2 border-indigo-500/20 pl-5 sm:pl-8">
+            <div className="relative space-y-6 pl-5 sm:pl-8">
+              <div
+                aria-hidden="true"
+                className="sk-timeline absolute top-4 bottom-4 left-0 w-0.5 rounded-full"
+              />
               {TOOLS_META.map((tool) => {
                 const isActive = activeScene === tool.id;
                 return (
@@ -198,46 +251,59 @@ export const ExplorePage: React.FC = () => {
                     key={tool.id}
                     ref={setSectionRef(tool.id)}
                     id={`chapter-${tool.id}`}
-                    className="flex min-h-[85dvh] flex-col justify-center py-14"
+                    className="relative flex min-h-[85dvh] flex-col justify-center py-14"
                   >
-                    <div
-                      className={`sk-card p-6 transition-all duration-300 sm:p-8 ${
-                        isActive
-                          ? 'ring-2 ring-indigo-500/40 shadow-xl'
-                          : 'opacity-85 hover:opacity-100'
+                    {/* Timeline node */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute top-1/2 -left-5 hidden h-3 w-3 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_12px_rgba(79,70,229,0.7)] transition-all duration-300 sm:block ${
+                        isActive ? 'scale-125' : 'scale-90 opacity-60'
                       }`}
+                      style={{ backgroundColor: tool.accentHex, borderColor: tool.accentHex }}
+                    />
+
+                    <div
+                      className={`sk-card sk-card-hover relative overflow-hidden p-6 transition-all duration-300 sm:p-8 ${
+                        isActive ? 'sk-accent-glow' : ''
+                      }`}
+                      style={{ ['--accent' as string]: tool.accentHex }}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className="inline-flex items-center rounded-full px-3 py-1 text-xs font-extrabold tracking-wider text-white"
-                          style={{ backgroundColor: tool.accentHex }}
-                        >
+                      {/* Accent wash in the corner */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full opacity-70 blur-3xl transition-opacity duration-500"
+                        style={{
+                          background: `radial-gradient(circle, ${tool.accentHex}38, transparent 70%)`,
+                          opacity: isActive ? 0.9 : 0.45,
+                        }}
+                      />
+
+                      <div className="relative flex items-center justify-between gap-2">
+                        <span className="sk-number-pill" style={{ ['--accent' as string]: tool.accentHex }}>
                           {tool.number} / 10 · {tool.name}
                         </span>
-                        <span className="text-xs font-semibold text-slate-400 uppercase">
-                          {tool.category}
-                        </span>
+                        <span className="sk-chip px-3 py-1 uppercase">{tool.category}</span>
                       </div>
 
-                      <h2 className="font-display mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                      <h2 className="font-display relative mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
                         <button
                           type="button"
                           onClick={() => openTool(tool.route, tool.id)}
-                          className="text-left hover:text-indigo-600 dark:hover:text-indigo-400"
+                          className="text-left transition-colors hover:text-indigo-600 dark:hover:text-indigo-400"
                         >
                           {tool.headline}
                         </button>
                       </h2>
 
-                      <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+                      <p className="relative mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
                         {tool.description}
                       </p>
 
-                      <ul className="mt-5 space-y-2.5">
+                      <ul className="relative mt-5 space-y-2.5">
                         {tool.features.map((feat) => (
                           <li key={feat} className="flex items-start gap-2.5 text-sm">
                             <span
-                              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white"
+                              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white shadow-[0_6px_14px_-6px_rgba(0,0,0,0.6)]"
                               style={{ backgroundColor: tool.accentHex }}
                             >
                               <Check className="h-3 w-3" />
@@ -247,60 +313,114 @@ export const ExplorePage: React.FC = () => {
                         ))}
                       </ul>
 
-                      <div className="mt-6 flex flex-wrap items-center gap-3">
+                      <div className="relative mt-6 flex flex-wrap items-center gap-3">
                         <button
                           type="button"
                           onClick={() => openTool(tool.route, tool.id)}
-                          className="inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:opacity-95"
-                          style={{ backgroundColor: tool.accentHex }}
+                          className="inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
+                          style={{
+                            backgroundColor: tool.accentHex,
+                            boxShadow: `0 14px 28px -16px ${tool.accentHex}`,
+                          }}
                         >
                           {tool.cta}
                           <ArrowRight className="h-4 w-4" />
                         </button>
+                        <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                          Opens instantly · saves on this device
+                        </span>
                       </div>
                     </div>
                   </section>
                 );
               })}
             </div>
+
+            {/* Closing CTA */}
+            <section className="py-14">
+              <div className="sk-card relative overflow-hidden p-8 text-center sm:p-10">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[420px] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500/30 via-violet-500/25 to-cyan-500/30 blur-3xl"
+                />
+                <BrandLogo size={54} />
+                <h2 className="font-display relative mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                  Ready to ace your semester?{' '}
+                  <span className="sk-grad-text">Start in one click.</span>
+                </h2>
+                <p className="relative mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-slate-300">
+                  No sign-up required. Your data stays in your browser — export a backup anytime.
+                </p>
+                <div className="relative mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => navigate('/dashboard')}
+                    className="sk-btn-primary min-h-12 px-7 py-3 text-sm"
+                  >
+                    Open Dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToChapter('hero')}
+                    className="sk-btn-ghost min-h-12 rounded-2xl px-5 py-3 text-sm"
+                  >
+                    Back to Top
+                  </button>
+                </div>
+              </div>
+            </section>
           </div>
 
           {/* Right column: Single sticky shared 3D viewport on desktop */}
           <div className="hidden lg:col-span-6 lg:block">
             <div className="sticky top-20 flex h-[calc(100dvh-6.5rem)] flex-col justify-center">
-              <div
-                className="sk-card relative h-[520px] w-full overflow-hidden p-4 shadow-2xl"
-                style={{
-                  background: activeTool
-                    ? `radial-gradient(circle at 50% 45%, ${activeTool.accentHex}22, transparent 70%)`
-                    : 'radial-gradient(circle at 50% 45%, rgba(79,70,229,0.18), transparent 70%)',
-                }}
-              >
-                <div className="flex items-center justify-between px-2">
-                  <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+              <div className="sk-glass relative overflow-hidden rounded-3xl p-4 shadow-2xl">
+                {/* Ambient wash behind the model */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 transition-background duration-500"
+                  style={{
+                    background: activeTool
+                      ? `radial-gradient(circle at 50% 45%, ${activeTool.accentHex}2e, transparent 70%)`
+                      : 'radial-gradient(circle at 50% 45%, rgba(99,102,241,0.24), transparent 70%)',
+                  }}
+                />
+
+                {/* HUD header */}
+                <div className="relative flex items-center justify-between px-2">
+                  <span className="flex items-center gap-2 text-[11px] font-extrabold tracking-[0.18em] text-slate-500 uppercase dark:text-slate-400">
+                    <span className="sk-pulse-dot h-1.5 w-1.5 rounded-full bg-indigo-500" />
                     {activeTool ? `${activeTool.number} / 10 — ${activeTool.shortName}` : 'StudentKit Interactive Desk'}
                   </span>
                   {activeTool && (
                     <button
                       type="button"
                       onClick={() => openTool(activeTool.route, activeTool.id)}
-                      className="rounded-lg bg-indigo-600/10 px-3 py-1 text-xs font-bold text-indigo-600 hover:bg-indigo-600/20 dark:text-indigo-300"
+                      className="sk-btn-primary rounded-lg px-3 py-1 text-xs"
                     >
                       Open App →
                     </button>
                   )}
                 </div>
 
-                <div className="h-[430px] w-full">
+                {/* Viewport with HUD corner brackets */}
+                <div className="relative mt-2 h-[430px] w-full">
+                  <span aria-hidden="true" className="sk-bracket top-1 left-1 border-t-2 border-l-2" />
+                  <span aria-hidden="true" className="sk-bracket top-1 right-1 border-t-2 border-r-2" />
+                  <span aria-hidden="true" className="sk-bracket bottom-1 left-1 border-b-2 border-l-2" />
+                  <span aria-hidden="true" className="sk-bracket right-1 bottom-1 border-r-2 border-b-2" />
                   <ExploreSceneCanvas activeScene={activeScene} scrollProgress={scrollProgress} />
                 </div>
 
                 {/* Accessible HTML overlay trigger for keyboard & click access to active 3D scene */}
-                {activeTool && (
-                  <div className="flex items-center justify-between border-t border-slate-200/70 px-2 pt-2.5 text-xs dark:border-slate-800/70">
-                    <span className="text-slate-500 dark:text-slate-400">
-                      Drag or move pointer to inspect • Click button to launch
-                    </span>
+                <div className="relative mt-2 flex items-center justify-between border-t border-slate-200/70 px-2 pt-2.5 text-xs dark:border-slate-800/70">
+                  <span className="text-slate-500 dark:text-slate-400">
+                    {activeTool
+                      ? 'Drag or move pointer to inspect • Click button to launch'
+                      : 'Living 3D study desk · scroll to switch tools'}
+                  </span>
+                  {activeTool ? (
                     <button
                       type="button"
                       onClick={() => openTool(activeTool.route, activeTool.id)}
@@ -308,13 +428,53 @@ export const ExplorePage: React.FC = () => {
                     >
                       {activeTool.cta}
                     </button>
-                  </div>
-                )}
+                  ) : (
+                    <span className="font-bold text-indigo-600 dark:text-indigo-400">10 / 10 tools</span>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Footer */}
+      <footer className="mt-8 border-t border-slate-200/70 bg-white/50 backdrop-blur-md dark:border-slate-800/70 dark:bg-[#070a14]/60">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-7 sm:flex-row sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <BrandLogo size={30} />
+            <div>
+              <p className="font-display text-sm font-extrabold">StudentKit</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Study smarter. Achieve more.
+              </p>
+            </div>
+          </div>
+          <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-500 dark:text-slate-400" aria-label="Footer">
+            <button type="button" onClick={() => navigate('/dashboard')} className="hover:text-indigo-600 dark:hover:text-indigo-400">
+              Dashboard
+            </button>
+            <button type="button" onClick={() => navigate('/tools')} className="hover:text-indigo-600 dark:hover:text-indigo-400">
+              All Tools
+            </button>
+            <button type="button" onClick={() => navigate('/settings')} className="hover:text-indigo-600 dark:hover:text-indigo-400">
+              Settings
+            </button>
+            <a
+              href="https://github.com/shivathota1323/studentkit"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              <Github className="h-3.5 w-3.5" />
+              GitHub
+            </a>
+          </nav>
+          <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            © {new Date().getFullYear()} StudentKit · Built with React &amp; Three.js
+          </p>
+        </div>
+      </footer>
 
       <PwaInstallModal open={installOpen} onClose={() => setInstallOpen(false)} />
     </div>

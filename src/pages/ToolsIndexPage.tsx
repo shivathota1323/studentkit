@@ -1,15 +1,17 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Search, Star } from 'lucide-react';
+import { ArrowRight, LayoutGrid, Search, Star } from 'lucide-react';
 import { TOOLS_META } from '@/constants/tools';
 import { useApp } from '@/context/AppContext';
 import { ToolIcon } from '@/components/layout/AppShell';
 import type { ToolId } from '@/types';
 
+const CATEGORIES = ['All', 'Study', 'Academics', 'Utilities'] as const;
+
 export const ToolsIndexPage: React.FC = () => {
   const { preferences, updatePrefs } = useApp();
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<'All' | 'Study' | 'Academics' | 'Utilities'>('All');
+  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -34,54 +36,94 @@ export const ToolsIndexPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="font-display text-2xl font-extrabold sm:text-3xl">All 10 StudentKit Tools</h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Every tool saves locally in IndexedDB and works offline.
-          </p>
-        </div>
-        <div className="relative w-full sm:w-72">
-          <Search className="absolute top-3.5 left-3.5 h-4 w-4 text-slate-400" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter tools..."
-            className="min-h-11 w-full rounded-xl border border-slate-300 bg-transparent pr-3.5 pl-10 text-sm dark:border-slate-700"
-          />
+      {/* Header */}
+      <div className="sk-card relative overflow-hidden p-5 sm:p-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-16 h-52 w-64 rounded-full bg-gradient-to-br from-indigo-500/25 via-violet-500/20 to-cyan-500/25 blur-3xl"
+        />
+        <div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <p className="sk-eyebrow">
+              <LayoutGrid className="h-3.5 w-3.5" />
+              The full toolkit
+            </p>
+            <h1 className="font-display mt-1.5 text-2xl font-extrabold sm:text-3xl">
+              All 10 <span className="sk-grad-text">StudentKit</span> Tools
+            </h1>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Every tool saves locally in IndexedDB and works offline.
+            </p>
+          </div>
+          <div className="relative w-full sm:w-72">
+            <Search className="absolute top-3.5 left-3.5 h-4 w-4 text-slate-400" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter tools..."
+              className="min-h-11 w-full rounded-xl border border-slate-300 bg-white/80 pr-3.5 pl-10 text-sm backdrop-blur-md transition-colors focus:border-indigo-400 dark:border-slate-700 dark:bg-slate-900/70"
+            />
+          </div>
         </div>
       </div>
 
+      {/* Category pills */}
       <div className="flex flex-wrap gap-2">
-        {(['All', 'Study', 'Academics', 'Utilities'] as const).map((cat) => (
+        {CATEGORIES.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setCategory(cat)}
-            className={`min-h-10 rounded-xl px-4 text-xs font-semibold transition ${
+            className={`min-h-10 rounded-full px-5 text-xs font-bold transition-all duration-300 ${
               category === cat
-                ? 'bg-indigo-600 text-white'
-                : 'border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'sk-btn-primary text-white'
+                : 'sk-btn-ghost rounded-full'
             }`}
           >
             {cat}
+            {cat !== 'All' && (
+              <span className="ml-1.5 opacity-70">
+                {TOOLS_META.filter((t) => t.category === cat).length}
+              </span>
+            )}
           </button>
         ))}
       </div>
 
+      {/* Tool grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((tool) => {
+        {filtered.map((tool, i) => {
           const isFav = preferences.favoriteTools.includes(tool.id);
           return (
-            <div key={tool.id} className="sk-card flex flex-col justify-between p-5">
-              <div>
+            <div
+              key={tool.id}
+              className={`sk-card sk-card-hover group relative flex flex-col justify-between overflow-hidden p-5 sk-fade-up ${
+                i < 6 ? `sk-d${i + 1}` : ''
+              }`}
+              style={{ ['--accent' as string]: tool.accentHex }}
+            >
+              {/* Accent ribbon */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-1"
+                style={{
+                  backgroundImage: `linear-gradient(90deg, ${tool.accentHex}, ${tool.accentHex}66, transparent)`,
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -right-16 h-44 w-44 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+                style={{ background: `radial-gradient(circle, ${tool.accentHex}45, transparent 70%)` }}
+              />
+
+              <div className="relative">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <span
-                      className="flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-sm"
-                      style={{ backgroundColor: tool.accentHex }}
+                      className="sk-icon-tile h-12 w-12 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105"
+                      style={{ backgroundColor: tool.accentHex, ['--accent' as string]: tool.accentHex }}
                     >
-                      <ToolIcon toolId={tool.id} className="h-5 w-5" />
+                      <ToolIcon toolId={tool.id} className="h-5.5 w-5.5" />
                     </span>
                     <div>
                       <span className="text-[11px] font-bold text-slate-400">
@@ -96,7 +138,7 @@ export const ToolsIndexPage: React.FC = () => {
                     aria-label={isFav ? `Unpin ${tool.name} from favorites` : `Pin ${tool.name} to favorites`}
                     className={`flex min-h-10 min-w-10 items-center justify-center rounded-xl transition ${
                       isFav
-                        ? 'text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/40'
+                        ? 'text-amber-500 drop-shadow-[0_0_8px_rgba(245,158,11,0.6)] hover:bg-amber-50 dark:hover:bg-amber-950/40'
                         : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
@@ -104,18 +146,36 @@ export const ToolsIndexPage: React.FC = () => {
                   </button>
                 </div>
                 <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{tool.description}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {tool.features.slice(0, 2).map((f) => (
+                    <span key={f} className="sk-chip px-2.5 py-0.5 text-[10px]">
+                      {f.length > 34 ? `${f.slice(0, 33)}…` : f}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <Link
                 to={tool.route}
-                className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-600"
+                className="relative mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-white transition-all duration-300 hover:brightness-110"
+                style={{
+                  backgroundColor: tool.accentHex,
+                  boxShadow: `0 14px 28px -18px ${tool.accentHex}`,
+                }}
               >
                 {tool.cta}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>
           );
         })}
+        {filtered.length === 0 && (
+          <div className="sk-card col-span-full flex flex-col items-center gap-2 p-10 text-center">
+            <Search className="h-8 w-8 text-slate-400" />
+            <p className="text-sm font-bold">No tools match your filter</p>
+            <p className="text-xs text-slate-500">Try a different keyword or category.</p>
+          </div>
+        )}
       </div>
     </div>
   );

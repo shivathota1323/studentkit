@@ -1,8 +1,37 @@
 # StudentKit — The All-in-One Student Super App
 
+> ### 🌐 Live Demo → **https://shivathota1323.github.io/studentkit/**
+
+[![Build, Test & Deploy](https://github.com/shivathota1323/studentkit/actions/workflows/deploy.yml/badge.svg)](https://github.com/shivathota1323/studentkit/actions/workflows/deploy.yml)
+[![PWA Ready](https://img.shields.io/badge/PWA-Ready-0d9488?logo=pwa&logoColor=white)](https://shivathota1323.github.io/studentkit/)
+[![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev/)
+[![Three.js](https://img.shields.io/badge/Three.js-WebGL-049ef4?logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+
 **Study smarter. Achieve more.**
 
 StudentKit is a privacy-first, offline-capable Progressive Web App (PWA) combining **Explore Mode** (an interactive 3D study environment) and **Productivity Mode** (a fast daily workspace) with **10 integrated student tools** backed by IndexedDB.
+
+<p align="center">
+  <img src=".github/screenshots/explore-light.png" alt="StudentKit Explore Mode — interactive 3D study desk" width="100%" />
+</p>
+
+## Highlights
+
+- **Premium “Aurora Glass” UI** — gradient-mesh backdrop, glassmorphism panels, animated shine buttons, and a full light/dark design system built with Tailwind CSS v4.
+- **Real-time 3D** — a single shared WebGL scene with procedural models, ambient starfield, pointer parallax, and accent lighting that re-tints per tool chapter (with graceful battery-saver/SVG fallbacks).
+- **10 tools, one shell** — command palette (Ctrl+K), quick add, favorites, global focus-timer pill, and instant offline navigation.
+- **100% local** — no account required, IndexedDB storage, JSON backup/restore, and a transparent 2-month inactivity retention policy.
+
+## Screenshots
+
+| Explore Mode (Light) | Explore Mode (Dark) |
+| :---: | :---: |
+| <img src=".github/screenshots/explore-light.png" alt="Explore light" /> | <img src=".github/screenshots/explore-dark.png" alt="Explore dark" /> |
+
+| Dashboard (Dark) | All Tools (Light) |
+| :---: | :---: |
+| <img src=".github/screenshots/dashboard-dark.png" alt="Dashboard dark" /> | <img src=".github/screenshots/tools-light.png" alt="Tools light" /> |
 
 ## All 10 Applications
 
@@ -20,7 +49,8 @@ StudentKit is a privacy-first, offline-capable Progressive Web App (PWA) combini
 ## Technology Stack
 
 - **Frontend:** React 19, TypeScript (strict), Vite 6, Tailwind CSS v4, React Router v7, Lucide Icons
-- **3D & Visuals:** Three.js (single shared WebGL context for Explore Mode + lightweight Battery Saver/SVG fallbacks)
+- **Design System:** Custom “Aurora Glass” tokens — gradient mesh background, glassmorphism, accent-glow cards, animated entrances (all reduced-motion aware)
+- **3D & Visuals:** Three.js (single shared WebGL context for Explore Mode + starfield & accent lighting + lightweight Battery Saver/SVG fallbacks)
 - **Local Storage:** Dexie.js (IndexedDB with versioned migrations & 2-month inactivity check)
 - **Domain Engines:** `mathjs`, `pdf-lib`, `pdfjs-dist`, `date-fns`
 - **PWA:** `vite-plugin-pwa` (Workbox offline precaching & update prompt)
@@ -57,10 +87,11 @@ npm run test:e2e    # Playwright end-to-end & responsive checks
 
 ## Deployment
 
-Includes ready-to-use configs for:
+The repo ships with ready-to-use configs for:
+
+- **GitHub Pages (live link above):** `.github/workflows/deploy.yml` — every push to `main` builds, tests, and deploys automatically. One-time setup: **Settings → Pages → Source: GitHub Actions**, then the site publishes to `https://shivathota1323.github.io/studentkit/`.
 - **Vercel:** `vercel.json`
 - **Netlify:** `netlify.toml`
-- **GitHub Pages:** `.github/workflows/deploy.yml`
 - **Optional Supabase Backend:** `supabase/schema.sql` & `supabase/README.md`
 
 ## Adding Future Tools

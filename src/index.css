@@ -11,31 +11,69 @@
 
 @layer base {
   :root {
-    --sk-bg: #f8fafc;
+    /* ── Surfaces ── */
+    --sk-bg: #f2f4fc;
+    --sk-bg-deep: #e9edfa;
     --sk-surface: #ffffff;
+    --sk-surface-solid: #ffffff;
     --sk-surface-muted: #f1f5f9;
-    --sk-border: #e2e8f0;
-    --sk-text: #0f172a;
-    --sk-text-muted: #475569;
+    --sk-border: #e3e8f6;
+    --sk-border-strong: #d3dbf0;
+    --sk-text: #0b1020;
+    --sk-text-muted: #4a5578;
+
+    /* ── Brand ── */
     --sk-primary: #4f46e5;
     --sk-secondary: #0d9488;
     --sk-success: #16a34a;
     --sk-warning: #d97706;
     --sk-error: #dc2626;
+
+    /* ── Gradients ── */
+    --sk-grad-brand: linear-gradient(135deg, #6366f1 0%, #8b5cf6 45%, #06b6d4 100%);
+    --sk-grad-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 52%, #0891b2 100%);
+    --sk-grad-text: linear-gradient(115deg, #4f46e5 0%, #7c3aed 45%, #0891b2 100%);
+    --sk-grad-text-dark: linear-gradient(115deg, #a5b4fc 0%, #c4b5fd 45%, #67e8f9 100%);
+
+    /* ── Elevation ── */
+    --sk-shadow-card: 0 1px 2px rgba(11, 16, 32, 0.04), 0 14px 34px -20px rgba(11, 16, 32, 0.28);
+    --sk-shadow-card-hover: 0 2px 6px rgba(11, 16, 32, 0.06), 0 26px 52px -24px rgba(49, 46, 129, 0.4);
+    --sk-shadow-pop: 0 24px 60px -24px rgba(15, 23, 42, 0.35);
+
+    /* ── Aurora backdrop blobs ── */
+    --sk-aurora-1: rgba(99, 102, 241, 0.32);
+    --sk-aurora-2: rgba(139, 92, 246, 0.24);
+    --sk-aurora-3: rgba(6, 182, 212, 0.2);
+    --sk-aurora-4: rgba(20, 184, 166, 0.16);
+    --sk-grid-line: rgba(79, 70, 229, 0.05);
   }
 
   .dark {
-    --sk-bg: #080b14;
-    --sk-surface: #101625;
-    --sk-surface-muted: #172036;
-    --sk-border: #1e293b;
-    --sk-text: #f8fafc;
-    --sk-text-muted: #94a3b8;
+    --sk-bg: #05070f;
+    --sk-bg-deep: #080b16;
+    --sk-surface: rgba(14, 19, 36, 0.82);
+    --sk-surface-solid: #0d1226;
+    --sk-surface-muted: #141b33;
+    --sk-border: rgba(129, 140, 248, 0.16);
+    --sk-border-strong: rgba(129, 140, 248, 0.3);
+    --sk-text: #f4f6ff;
+    --sk-text-muted: #9aa6c9;
+
     --sk-primary: #818cf8;
     --sk-secondary: #22d3ee;
     --sk-success: #34d399;
     --sk-warning: #fbbf24;
     --sk-error: #f87171;
+
+    --sk-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 44px -26px rgba(0, 0, 0, 0.85);
+    --sk-shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 30px 60px -26px rgba(79, 70, 229, 0.5);
+    --sk-shadow-pop: 0 28px 70px -26px rgba(0, 0, 0, 0.8);
+
+    --sk-aurora-1: rgba(79, 70, 229, 0.4);
+    --sk-aurora-2: rgba(124, 58, 237, 0.3);
+    --sk-aurora-3: rgba(8, 145, 178, 0.24);
+    --sk-aurora-4: rgba(13, 148, 136, 0.2);
+    --sk-grid-line: rgba(129, 140, 248, 0.06);
   }
 
   html {
@@ -43,23 +81,85 @@
     background-color: var(--sk-bg);
     color: var(--sk-text);
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    text-wrap: balance;
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
     background-color: var(--sk-bg);
+    background-image:
+      radial-gradient(1100px 560px at 8% -10%, var(--sk-aurora-1), transparent 62%),
+      radial-gradient(900px 520px at 100% 0%, var(--sk-aurora-3), transparent 58%),
+      radial-gradient(1000px 640px at 50% 118%, var(--sk-aurora-2), transparent 64%);
+    background-attachment: fixed;
     color: var(--sk-text);
     overflow-x: hidden;
+  }
+
+  /* Fine engineering grid + soft noise for depth (fixed, behind content) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--sk-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--sk-grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 10%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 10%, transparent 75%);
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
   }
 
   *:focus-visible {
     outline: 2px solid var(--sk-primary);
     outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.28);
+  }
+
+  /* Refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(99, 102, 241, 0.55), rgba(6, 182, 212, 0.45));
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(99, 102, 241, 0.85), rgba(6, 182, 212, 0.7));
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(99, 102, 241, 0.5) transparent;
   }
 }
 
@@ -80,17 +180,343 @@
   transition-duration: 0.01ms !important;
 }
 
+/* ══════════════════════════════════════════════
+   StudentKit Premium Design System
+   ══════════════════════════════════════════════ */
+
+/* ── Cards ── */
 .sk-card {
-  background-color: var(--sk-surface);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.99));
   border: 1px solid var(--sk-border);
-  border-radius: 1rem;
+  border-radius: 1.1rem;
+  box-shadow: var(--sk-shadow-card);
+  backdrop-filter: blur(12px) saturate(1.35);
+  -webkit-backdrop-filter: blur(12px) saturate(1.35);
 }
 
-.sk-safe-bottom {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+.dark .sk-card {
+  background: linear-gradient(180deg, rgba(17, 23, 44, 0.82), rgba(10, 14, 29, 0.94));
+  border-color: rgba(129, 140, 248, 0.16);
 }
 
-/* 3D Flashcard Flip */
+.sk-card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.sk-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sk-shadow-card-hover);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+/* ── Glass panels ── */
+.sk-glass {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 36px -22px rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+}
+
+.dark .sk-glass {
+  background: rgba(9, 13, 27, 0.66);
+  border-color: rgba(129, 140, 248, 0.18);
+  box-shadow: 0 14px 44px -24px rgba(0, 0, 0, 0.85);
+}
+
+/* ── Gradient text ── */
+.sk-grad-text {
+  background: var(--sk-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .sk-grad-text {
+  background: var(--sk-grad-text-dark);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Primary gradient button with shine sweep ── */
+.sk-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  color: #ffffff;
+  font-weight: 700;
+  background-image: var(--sk-grad-primary);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  border-radius: 0.9rem;
+  box-shadow:
+    0 12px 26px -14px rgba(79, 70, 229, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition:
+    background-position 0.4s ease,
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.sk-btn-primary:hover {
+  background-position: 100% 50%;
+  transform: translateY(-1px);
+  box-shadow:
+    0 18px 34px -14px rgba(79, 70, 229, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.sk-btn-primary:active {
+  transform: translateY(0);
+}
+
+.sk-btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+}
+
+.sk-btn-primary:hover::after {
+  left: 130%;
+}
+
+/* ── Ghost / glass buttons ── */
+.sk-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border: 1px solid var(--sk-border-strong);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.sk-btn-ghost:hover {
+  transform: translateY(-1px);
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 12px 26px -18px rgba(79, 70, 229, 0.6);
+}
+
+.dark .sk-btn-ghost {
+  background: rgba(17, 23, 44, 0.6);
+  border-color: rgba(129, 140, 248, 0.24);
+}
+
+/* ── Accent glow node / orb ── */
+.sk-orb {
+  position: relative;
+}
+
+.sk-orb::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle, var(--sk-orb-color, rgba(99, 102, 241, 0.45)) 0%, transparent 65%);
+  filter: blur(18px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── Active accent ring (glow uses --accent set inline) ── */
+.sk-accent-glow {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent, #6366f1) 45%, transparent),
+    0 0 34px -8px color-mix(in srgb, var(--accent, #6366f1) 55%, transparent),
+    var(--sk-shadow-card);
+}
+
+/* ── Stat chips ── */
+.sk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--sk-border);
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--sk-text-muted);
+}
+
+.dark .sk-chip {
+  background: rgba(14, 19, 36, 0.66);
+  border-color: rgba(129, 140, 248, 0.2);
+}
+
+/* ── Section eyebrow label ── */
+.sk-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: transparent;
+  background: var(--sk-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.dark .sk-eyebrow {
+  background: var(--sk-grad-text-dark);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Gradient hairline divider ── */
+.sk-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.45), rgba(6, 182, 212, 0.35), transparent);
+}
+
+/* ── Timeline rail (Explore chapters) ── */
+.sk-timeline {
+  background: linear-gradient(
+    180deg,
+    rgba(99, 102, 241, 0.06) 0%,
+    rgba(99, 102, 241, 0.5) 12%,
+    rgba(6, 182, 212, 0.45) 88%,
+    rgba(6, 182, 212, 0.06) 100%
+  );
+}
+
+/* ── Entrance animation ── */
+@keyframes sk-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sk-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sk-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes sk-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes sk-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sk-wiggle {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.sk-fade-up {
+  animation: sk-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sk-fade-in {
+  animation: sk-fade-in 0.6s ease both;
+}
+
+.sk-d1 { animation-delay: 0.06s; }
+.sk-d2 { animation-delay: 0.14s; }
+.sk-d3 { animation-delay: 0.22s; }
+.sk-d4 { animation-delay: 0.3s; }
+.sk-d5 { animation-delay: 0.4s; }
+.sk-d6 { animation-delay: 0.5s; }
+
+.sk-float {
+  animation: sk-float 5.5s ease-in-out infinite;
+}
+
+.sk-pulse-dot {
+  animation: sk-pulse-dot 1.8s ease-in-out infinite;
+}
+
+.sk-spin-slow {
+  animation: sk-spin-slow 14s linear infinite;
+}
+
+/* ── Loading brand orbit ── */
+.sk-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  border-top-color: rgba(99, 102, 241, 0.85);
+  border-right-color: rgba(6, 182, 212, 0.55);
+  animation: sk-spin-slow 1.1s linear infinite;
+}
+
+.sk-loader-ring.delay {
+  inset: 9px;
+  animation-duration: 1.7s;
+  animation-direction: reverse;
+  border-top-color: rgba(139, 92, 246, 0.75);
+  border-right-color: rgba(20, 184, 166, 0.45);
+}
+
+/* ── Corner brackets for the 3D viewport (HUD look) ── */
+.sk-bracket {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: rgba(99, 102, 241, 0.65);
+  pointer-events: none;
+}
+
+/* ── 3D Flashcard Flip ── */
 .sk-perspective {
   perspective: 1200px;
 }
@@ -105,13 +531,55 @@
   transform: rotateY(180deg);
 }
 
-/* Print optimization for Resume & Academic Summary */
+.sk-safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* ── Accent icon tile shared by dashboard & tool cards ── */
+.sk-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.9rem;
+  color: #ffffff;
+  background-color: var(--accent, #6366f1);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0));
+  box-shadow:
+    0 10px 22px -12px color-mix(in srgb, var(--accent, #6366f1) 85%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* ── Number pill (chapters) ── */
+.sk-number-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent, #6366f1) 100%, white 0%),
+    color-mix(in srgb, var(--accent, #6366f1) 72%, #0b1020)
+  );
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent, #6366f1) 90%, transparent);
+}
+
+/* ── Print optimization for Resume & Academic Summary ── */
 @media print {
   .no-print {
     display: none !important;
   }
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
+  }
+  body::before,
+  body::after {
+    display: none !important;
   }
 }

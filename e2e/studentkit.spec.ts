@@ -7,6 +7,10 @@ async function dismissWelcomeIfShown(page: import('@playwright/test').Page) {
   try {
     await guestBtn.waitFor({ state: 'visible', timeout: 3000 });
     await guestBtn.click();
+    // Dismissal persists to IndexedDB asynchronously — wait for the dialog to
+    // close and the prefs write to commit before any navigation reloads the page.
+    await page.locator('[role="dialog"]').waitFor({ state: 'detached', timeout: 3000 });
+    await page.waitForTimeout(250);
   } catch {
     // Already dismissed
   }

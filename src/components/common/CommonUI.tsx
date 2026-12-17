@@ -16,8 +16,9 @@ export const ToastContainer: React.FC = () => {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className="sk-card flex items-start gap-3 p-3.5 shadow-xl"
+          className="sk-card sk-glass flex items-start gap-3 p-3.5 shadow-xl"
           role="status"
+          style={{ animation: 'sk-fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both' }}
         >
           <span className="mt-0.5 shrink-0">
             {t.variant === 'success' && <CheckCircle2 className="h-5 w-5 text-emerald-500" />}
@@ -64,17 +65,21 @@ export const EmptyState: React.FC<{
   actionLabel?: string;
   onAction?: () => void;
 }> = ({ icon, title, description, actionLabel, onAction }) => (
-  <div className="sk-card flex flex-col items-center justify-center px-6 py-12 text-center">
-    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+  <div className="sk-card relative flex flex-col items-center justify-center overflow-hidden px-6 py-12 text-center">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -top-20 left-1/2 h-40 w-56 -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500/20 via-violet-500/15 to-cyan-500/20 blur-2xl"
+    />
+    <div className="relative mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-[0_16px_30px_-16px_rgba(79,70,229,0.9)]">
       {icon}
     </div>
-    <h3 className="text-base font-bold">{title}</h3>
-    <p className="mt-1.5 max-w-md text-sm text-slate-600 dark:text-slate-400">{description}</p>
+    <h3 className="relative text-base font-bold">{title}</h3>
+    <p className="relative mt-1.5 max-w-md text-sm text-slate-600 dark:text-slate-400">{description}</p>
     {actionLabel && onAction && (
       <button
         type="button"
         onClick={onAction}
-        className="mt-5 min-h-11 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+        className="sk-btn-primary relative mt-5 min-h-11 px-5 py-2.5 text-sm"
       >
         {actionLabel}
       </button>
@@ -83,9 +88,16 @@ export const EmptyState: React.FC<{
 );
 
 export const LoadingScreen: React.FC<{ message?: string }> = ({ message = 'Loading StudentKit...' }) => (
-  <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 p-8">
-    <BrandLogo size={56} animated />
-    <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{message}</p>
+  <div className="flex min-h-[60vh] flex-col items-center justify-center gap-5 p-8">
+    <div className="relative flex h-24 w-24 items-center justify-center">
+      <span className="sk-loader-ring" aria-hidden="true" />
+      <span className="sk-loader-ring delay" aria-hidden="true" />
+      <BrandLogo size={54} />
+    </div>
+    <div className="text-center">
+      <p className="font-display text-sm font-extrabold tracking-tight">StudentKit</p>
+      <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">{message}</p>
+    </div>
   </div>
 );
 
@@ -193,10 +205,13 @@ export const AccessibleBarChart: React.FC<{
                 {unit}
               </span>
               <div
-                className="w-full max-w-10 rounded-t-lg transition-all duration-300"
+                className="w-full max-w-10 rounded-t-lg transition-all duration-300 hover:brightness-110"
                 style={{
                   height: `${pct}%`,
-                  backgroundColor: d.color || '#4F46E5',
+                  background: d.color
+                    ? `linear-gradient(180deg, ${d.color}, ${d.color}b3)`
+                    : 'linear-gradient(180deg, #6366f1, #818cf8)',
+                  boxShadow: `0 10px 20px -14px ${d.color || '#4F46E5'}`,
                 }}
                 title={d.hint ?? `${d.label}: ${d.value}${unit}`}
                 role="img"
