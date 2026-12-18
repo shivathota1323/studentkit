@@ -405,15 +405,17 @@
   );
 }
 
-/* ── Entrance animation ── */
+/* ── Entrance animation ──
+   Animates the individual `translate` property (not `transform`) so tilted
+   cards can keep their perspective rotation while fading in. */
 @keyframes sk-fade-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    translate: 0 18px;
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
   }
 }
 
@@ -566,6 +568,158 @@
     color-mix(in srgb, var(--accent, #6366f1) 72%, #0b1020)
   );
   box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent, #6366f1) 90%, transparent);
+}
+
+/* ══════════════════════════════════════════════
+   3D Funky layer — tilt cards, marquee, orbit, flow gradients
+   ══════════════════════════════════════════════ */
+
+/* ── Pointer-driven 3D tilt card (pair with createTiltHandlers) ── */
+.sk-tilt {
+  position: relative;
+  transform: perspective(1100px)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg))
+    translateY(var(--ty, 0px));
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.sk-tilt:hover {
+  --ty: -6px;
+  box-shadow: var(--sk-shadow-card-hover);
+  border-color: rgba(99, 102, 241, 0.45);
+}
+
+/* Spotlight glow that follows the pointer inside the card */
+.sk-tilt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(99, 102, 241, 0.18),
+    transparent 62%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.sk-tilt:hover::before {
+  opacity: 1;
+}
+
+.dark .sk-tilt::before {
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(129, 140, 248, 0.24),
+    transparent 62%
+  );
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .sk-tilt {
+    transform: none;
+  }
+  .sk-tilt::before {
+    display: none;
+  }
+}
+
+/* ── Flowing gradient text (hue drifts gently) ── */
+.sk-grad-text-flow {
+  background-image: linear-gradient(
+    115deg,
+    #4f46e5 0%,
+    #7c3aed 30%,
+    #06b6d4 60%,
+    #4f46e5 100%
+  );
+  background-size: 240% 240%;
+  animation: sk-gradient-flow 7s ease-in-out infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .sk-grad-text-flow {
+  background-image: linear-gradient(
+    115deg,
+    #a5b4fc 0%,
+    #c4b5fd 30%,
+    #67e8f9 60%,
+    #a5b4fc 100%
+  );
+}
+
+@keyframes sk-gradient-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ── Infinite tool ticker (marquee) ── */
+.sk-marquee {
+  display: flex;
+  width: max-content;
+  animation: sk-marquee 30s linear infinite;
+}
+
+@keyframes sk-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.sk-marquee-wrap:hover .sk-marquee {
+  animation-play-state: paused;
+}
+
+/* ── Rotating orbit sticker text ── */
+.sk-orbit {
+  animation: sk-spin-slow 22s linear infinite;
+  transform-origin: center;
+}
+
+/* ── Floating doodles ── */
+.sk-doodle-spin {
+  animation: sk-spin-slow 18s linear infinite;
+}
+
+.sk-doodle-wiggle {
+  animation: sk-wiggle 4.5s ease-in-out infinite;
+}
+
+/* ── Sticker pop on load ── */
+@keyframes sk-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-16deg);
+  }
+  70% {
+    transform: scale(1.08) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+.sk-sticker {
+  animation: sk-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
 }
 
 /* ── Print optimization for Resume & Academic Summary ── */

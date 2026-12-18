@@ -4,6 +4,7 @@ import { ArrowRight, LayoutGrid, Search, Star } from 'lucide-react';
 import { TOOLS_META } from '@/constants/tools';
 import { useApp } from '@/context/AppContext';
 import { ToolIcon } from '@/components/layout/AppShell';
+import { createTiltHandlers } from '@/utils/tilt';
 import type { ToolId } from '@/types';
 
 const CATEGORIES = ['All', 'Study', 'Academics', 'Utilities'] as const;
@@ -12,6 +13,7 @@ export const ToolsIndexPage: React.FC = () => {
   const { preferences, updatePrefs } = useApp();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
+  const tilt = createTiltHandlers(6);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -97,10 +99,12 @@ export const ToolsIndexPage: React.FC = () => {
           return (
             <div
               key={tool.id}
-              className={`sk-card sk-card-hover group relative flex flex-col justify-between overflow-hidden p-5 sk-fade-up ${
+              className={`sk-card sk-tilt group relative flex flex-col justify-between overflow-hidden p-5 sk-fade-up ${
                 i < 6 ? `sk-d${i + 1}` : ''
               }`}
               style={{ ['--accent' as string]: tool.accentHex }}
+              onMouseMove={tilt.onMouseMove}
+              onMouseLeave={tilt.onMouseLeave}
             >
               {/* Accent ribbon */}
               <div

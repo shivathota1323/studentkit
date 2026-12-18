@@ -16,6 +16,7 @@ import { TOOLS_META } from '@/constants/tools';
 import { useApp } from '@/context/AppContext';
 import { ExploreSceneCanvas } from '@/components/three/ExploreSceneCanvas';
 import { BrandLogo } from '@/components/common/BrandLogo';
+import { createTiltHandlers } from '@/utils/tilt';
 import type { SceneKey } from '@/components/three/proceduralModels';
 import { PwaInstallModal } from '@/components/common/PwaInstallModal';
 
@@ -26,6 +27,8 @@ const HERO_STATS = [
   { icon: Sparkles, value: '0', label: 'Ads & tracking' },
 ] as const;
 
+const TICKER_TEXT = TOOLS_META.map((t) => t.shortName.toUpperCase()).join('  ✦  ');
+
 export const ExplorePage: React.FC = () => {
   const { isInstalledStandalone, canNativeInstall, triggerInstallPrompt, saveExploreScroll, consumeExploreScroll } =
     useApp();
@@ -34,6 +37,8 @@ export const ExplorePage: React.FC = () => {
   const [installOpen, setInstallOpen] = useState(false);
   const sectionRefs = useRef<Map<SceneKey, HTMLElement>>(new Map());
   const navigate = useNavigate();
+  const cardTilt = createTiltHandlers(6);
+  const panelTilt = createTiltHandlers(3.5);
 
   // Restore scroll position when returning from an internal tool
   useEffect(() => {
@@ -153,8 +158,59 @@ export const ExplorePage: React.FC = () => {
             {/* HERO */}
             <section
               ref={setSectionRef('hero')}
-              className="flex min-h-[calc(100dvh-4.5rem)] flex-col justify-center py-12"
+              className="relative flex min-h-[calc(100dvh-4.5rem)] flex-col justify-center py-12"
             >
+              {/* Floating3D doodles */}
+              <span
+                aria-hidden="true"
+                className="sk-doodle-wiggle pointer-events-none absolute top-16 right-6 hidden text-indigo-400/80 xl:block dark:text-indigo-300/80"
+              >
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+                </svg>
+              </span>
+              <span
+                aria-hidden="true"
+                className="sk-doodle-spin pointer-events-none absolute bottom-32 left-0 hidden h-9 w-9 rounded-full border-2 border-dashed border-cyan-400/70 xl:block"
+              />
+              <span
+                aria-hidden="true"
+                className="sk-doodle-wiggle pointer-events-none absolute top-1/2 -left-8 hidden text-violet-400/70 xl:block dark:text-violet-300/70"
+                style={{ animationDelay: '1.2s' }}
+              >
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+                </svg>
+              </span>
+
+              {/* Rotating orbit sticker */}
+              <div
+                aria-hidden="true"
+                className="sk-sticker absolute top-6 right-2 hidden h-24 w-24 text-indigo-500/90 lg:block xl:right-8 dark:text-indigo-300/90"
+              >
+                <svg viewBox="0 0 100 100" className="sk-orbit h-full w-full">
+                  <defs>
+                    <path
+                      id="sk-orbit-path"
+                      d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"
+                      fill="none"
+                    />
+                  </defs>
+                  <text
+                    fontSize="8.8"
+                    fontWeight="800"
+                    letterSpacing="1.7"
+                    fill="currentColor"
+                    fontFamily="'Plus Jakarta Sans', sans-serif"
+                  >
+                    <textPath href="#sk-orbit-path">
+                      10 TOOLS ✦ OFFLINE ✦ FREE ✦
+                    </textPath>
+                  </text>
+                  <circle cx="50" cy="50" r="7" fill="currentColor" opacity="0.9" />
+                </svg>
+              </div>
+
               <div className="sk-fade-up sk-glass inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">
                 <span className="sk-pulse-dot h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.9)]" />
                 <Sparkles className="h-3.5 w-3.5 text-indigo-500" />
@@ -163,7 +219,7 @@ export const ExplorePage: React.FC = () => {
 
               <h1 className="font-display sk-fade-up sk-d1 mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
                 Your Entire Student Life.{' '}
-                <span className="sk-grad-text">One Powerful App.</span>
+                <span className="sk-grad-text-flow">One Powerful App.</span>
               </h1>
 
               <p className="sk-fade-up sk-d2 mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
@@ -238,6 +294,19 @@ export const ExplorePage: React.FC = () => {
               </button>
             </section>
 
+            {/* Funky infinite tool ticker */}
+            <div
+              className="sk-marquee-wrap relative overflow-hidden py-3.5 select-none"
+              aria-hidden="true"
+            >
+              <div className="sk-hairline absolute inset-x-0 top-0" />
+              <div className="sk-marquee text-[11px] font-extrabold tracking-[0.3em] text-slate-400 uppercase dark:text-slate-600">
+                <span className="flex shrink-0 pr-10">{TICKER_TEXT}  ✦</span>
+                <span className="flex shrink-0 pr-10">{TICKER_TEXT}  ✦</span>
+              </div>
+              <div className="sk-hairline absolute inset-x-0 bottom-0" />
+            </div>
+
             {/* 10 CHAPTERS */}
             <div className="relative space-y-6 pl-5 sm:pl-8">
               <div
@@ -263,10 +332,12 @@ export const ExplorePage: React.FC = () => {
                     />
 
                     <div
-                      className={`sk-card sk-card-hover relative overflow-hidden p-6 transition-all duration-300 sm:p-8 ${
+                      className={`sk-card sk-tilt relative overflow-hidden p-6 sm:p-8 ${
                         isActive ? 'sk-accent-glow' : ''
                       }`}
                       style={{ ['--accent' as string]: tool.accentHex }}
+                      onMouseMove={cardTilt.onMouseMove}
+                      onMouseLeave={cardTilt.onMouseLeave}
                     >
                       {/* Accent wash in the corner */}
                       <div
@@ -375,7 +446,11 @@ export const ExplorePage: React.FC = () => {
           {/* Right column: Single sticky shared 3D viewport on desktop */}
           <div className="hidden lg:col-span-6 lg:block">
             <div className="sticky top-20 flex h-[calc(100dvh-6.5rem)] flex-col justify-center">
-              <div className="sk-glass relative overflow-hidden rounded-3xl p-4 shadow-2xl">
+              <div
+                className="sk-glass sk-tilt relative overflow-hidden rounded-3xl p-4 shadow-2xl"
+                onMouseMove={panelTilt.onMouseMove}
+                onMouseLeave={panelTilt.onMouseLeave}
+              >
                 {/* Ambient wash behind the model */}
                 <div
                   aria-hidden="true"

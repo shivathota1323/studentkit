@@ -35,6 +35,7 @@ import { getExamCountdownParts } from '@/utils/scheduler';
 import { calculateStudyStreak } from '@/utils/timer';
 import { AccessibleBarChart, ProgressRing } from '@/components/common/CommonUI';
 import { ToolIcon } from '@/components/layout/AppShell';
+import { createTiltHandlers } from '@/utils/tilt';
 
 const SectionHeader: React.FC<{
   title: string;
@@ -62,6 +63,7 @@ const SectionHeader: React.FC<{
 export const DashboardPage: React.FC = () => {
   const { preferences, setQuickAddOpen, updatePrefs } = useApp();
   const navigate = useNavigate();
+  const tilt = createTiltHandlers(5);
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [tasks, setTasks] = useState<StudyTask[]>([]);
@@ -285,8 +287,10 @@ export const DashboardPage: React.FC = () => {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Link
           to="/tools/focus"
-          className="sk-card sk-card-hover flex items-center justify-between p-4"
+          className="sk-card sk-tilt flex items-center justify-between p-4"
           style={{ ['--accent' as string]: '#10B981' }}
+          onMouseMove={tilt.onMouseMove}
+          onMouseLeave={tilt.onMouseLeave}
         >
           <div>
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Daily Focus Goal</p>
@@ -303,8 +307,10 @@ export const DashboardPage: React.FC = () => {
 
         <Link
           to="/tools/planner"
-          className="sk-card sk-card-hover p-4"
+          className="sk-card sk-tilt p-4"
           style={{ ['--accent' as string]: '#4F46E5' }}
+          onMouseMove={tilt.onMouseMove}
+          onMouseLeave={tilt.onMouseLeave}
         >
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Tasks Today</p>
@@ -321,8 +327,10 @@ export const DashboardPage: React.FC = () => {
 
         <Link
           to="/tools/cgpa"
-          className="sk-card sk-card-hover p-4"
+          className="sk-card sk-tilt p-4"
           style={{ ['--accent' as string]: '#6366F1' }}
+          onMouseMove={tilt.onMouseMove}
+          onMouseLeave={tilt.onMouseLeave}
         >
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Current CGPA</p>
@@ -342,8 +350,10 @@ export const DashboardPage: React.FC = () => {
 
         <Link
           to="/tools/expenses"
-          className="sk-card sk-card-hover p-4"
+          className="sk-card sk-tilt p-4"
           style={{ ['--accent' as string]: '#10B981' }}
+          onMouseMove={tilt.onMouseMove}
+          onMouseLeave={tilt.onMouseLeave}
         >
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Monthly Spending</p>

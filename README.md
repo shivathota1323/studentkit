@@ -1,9 +1,9 @@
 # StudentKit — The All-in-One Student Super App
 
-> ### 🌐 Live Demo → **https://shivathota1323.github.io/studentkit/**
+> ### 🌐 Live Demo → **https://studentkit-mu.vercel.app/**
 
 [![Build, Test & Deploy](https://github.com/shivathota1323/studentkit/actions/workflows/deploy.yml/badge.svg)](https://github.com/shivathota1323/studentkit/actions/workflows/deploy.yml)
-[![PWA Ready](https://img.shields.io/badge/PWA-Ready-0d9488?logo=pwa&logoColor=white)](https://shivathota1323.github.io/studentkit/)
+[![PWA Ready](https://img.shields.io/badge/PWA-Ready-0d9488?logo=pwa&logoColor=white)](https://studentkit-mu.vercel.app/)
 [![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev/)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL-049ef4?logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -19,6 +19,7 @@ StudentKit is a privacy-first, offline-capable Progressive Web App (PWA) combini
 ## Highlights
 
 - **Premium “Aurora Glass” UI** — gradient-mesh backdrop, glassmorphism panels, animated shine buttons, and a full light/dark design system built with Tailwind CSS v4.
+- **Professional 3D & funky motion** — pointer-tilted cards with spotlight glow, a rotating orbit sticker, an infinite tool ticker, flowing gradient headlines, and floating sparkle doodles.
 - **Real-time 3D** — a single shared WebGL scene with procedural models, ambient starfield, pointer parallax, and accent lighting that re-tints per tool chapter (with graceful battery-saver/SVG fallbacks).
 - **10 tools, one shell** — command palette (Ctrl+K), quick add, favorites, global focus-timer pill, and instant offline navigation.
 - **100% local** — no account required, IndexedDB storage, JSON backup/restore, and a transparent 2-month inactivity retention policy.
@@ -89,8 +90,8 @@ npm run test:e2e    # Playwright end-to-end & responsive checks
 
 The repo ships with ready-to-use configs for:
 
-- **GitHub Pages (live link above):** `.github/workflows/deploy.yml` — every push to `main` builds, tests, and deploys automatically. One-time setup: **Settings → Pages → Source: GitHub Actions**, then the site publishes to `https://shivathota1323.github.io/studentkit/`.
-- **Vercel:** `vercel.json`
+- **Vercel (live):** [`vercel.json`](./vercel.json) — the production site runs at **https://studentkit-mu.vercel.app/**
+- **GitHub Pages:** `.github/workflows/deploy.yml` — every push to `main` builds, tests, and deploys automatically. One-time setup: **Settings → Pages → Source: GitHub Actions**.
 - **Netlify:** `netlify.toml`
 - **Optional Supabase Backend:** `supabase/schema.sql` & `supabase/README.md`
 
