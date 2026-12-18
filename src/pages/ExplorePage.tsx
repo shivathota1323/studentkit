@@ -17,6 +17,7 @@ import { useApp } from '@/context/AppContext';
 import { ExploreSceneCanvas } from '@/components/three/ExploreSceneCanvas';
 import { BrandLogo } from '@/components/common/BrandLogo';
 import { createTiltHandlers } from '@/utils/tilt';
+import { useFnReveal } from '@/utils/reveal';
 import type { SceneKey } from '@/components/three/proceduralModels';
 import { PwaInstallModal } from '@/components/common/PwaInstallModal';
 
@@ -39,6 +40,7 @@ export const ExplorePage: React.FC = () => {
   const navigate = useNavigate();
   const cardTilt = createTiltHandlers(6);
   const panelTilt = createTiltHandlers(3.5);
+  useFnReveal();
 
   // Restore scroll position when returning from an internal tool
   useEffect(() => {
@@ -160,6 +162,27 @@ export const ExplorePage: React.FC = () => {
               ref={setSectionRef('hero')}
               className="relative flex min-h-[calc(100dvh-4.5rem)] flex-col justify-center py-12"
             >
+              {/* Funk blobs + dot grid behind the hero */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                <span
+                  className="fn-blob fn-blob--lime"
+                  style={{ width: 320, height: 320, top: -80, left: -100 }}
+                />
+                <span
+                  className="fn-blob fn-blob--violet"
+                  style={{ width: 260, height: 260, top: '38%', left: '34%' }}
+                />
+                <span
+                  className="fn-blob fn-blob--coral"
+                  style={{ width: 240, height: 240, bottom: -60, left: -40 }}
+                />
+                <span
+                  className="fn-blob fn-blob--cyan"
+                  style={{ width: 220, height: 220, top: '12%', right: -70 }}
+                />
+                <span className="fn-dots" />
+              </div>
+
               {/* Floating3D doodles */}
               <span
                 aria-hidden="true"
@@ -211,13 +234,24 @@ export const ExplorePage: React.FC = () => {
                 </svg>
               </div>
 
-              <div className="sk-fade-up sk-glass inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">
-                <span className="sk-pulse-dot h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.9)]" />
-                <Sparkles className="h-3.5 w-3.5 text-indigo-500" />
-                One digital study desk. Ten powerful tools.
+              <div className="sk-fade-up flex flex-wrap items-center gap-2.5">
+                <div className="sk-glass inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                  <span className="sk-pulse-dot h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.9)]" />
+                  <Sparkles className="h-3.5 w-3.5 text-indigo-500" />
+                  One digital study desk. Ten powerful tools.
+                </div>
+                <span className="fn-badge fn-badge--sun hidden sm:inline-flex" style={{ animationDelay: '0.9s' }}>
+                  100% Free
+                </span>
+                <span
+                  className="fn-badge fn-badge--cyan fn-badge--r hidden md:inline-flex"
+                  style={{ animationDelay: '1.15s' }}
+                >
+                  No ads
+                </span>
               </div>
 
-              <h1 className="font-display sk-fade-up sk-d1 mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="font-display sk-fade-up sk-d1 fn-drop3d mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
                 Your Entire Student Life.{' '}
                 <span className="sk-grad-text-flow">One Powerful App.</span>
               </h1>
@@ -232,7 +266,7 @@ export const ExplorePage: React.FC = () => {
                 {HERO_STATS.map(({ icon: Icon, value, label }) => (
                   <div
                     key={label}
-                    className="sk-glass flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5"
+                    className="sk-glass fn-chip3d flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5"
                   >
                     <span
                       className="sk-icon-tile h-8 w-8 shrink-0"
@@ -294,17 +328,23 @@ export const ExplorePage: React.FC = () => {
               </button>
             </section>
 
-            {/* Funky infinite tool ticker */}
+            {/* Funky skewed ticker band */}
             <div
-              className="sk-marquee-wrap relative overflow-hidden py-3.5 select-none"
+              className="fn-band-wrap sk-marquee-wrap relative overflow-hidden select-none"
               aria-hidden="true"
             >
-              <div className="sk-hairline absolute inset-x-0 top-0" />
-              <div className="sk-marquee text-[11px] font-extrabold tracking-[0.3em] text-slate-400 uppercase dark:text-slate-600">
-                <span className="flex shrink-0 pr-10">{TICKER_TEXT}  ✦</span>
-                <span className="flex shrink-0 pr-10">{TICKER_TEXT}  ✦</span>
+              <div className="fn-band overflow-hidden py-3">
+                <div className="fn-band-text sk-marquee px-4 text-[12.5px] font-black tracking-[0.24em] uppercase">
+                  <span className="flex shrink-0 pr-10">{TICKER_TEXT}  ✦</span>
+                  <span className="flex shrink-0 pr-10">{TICKER_TEXT}  ✦</span>
+                </div>
               </div>
-              <div className="sk-hairline absolute inset-x-0 bottom-0" />
+              <span
+                className="fn-badge fn-badge--cyan fn-badge--r absolute top-1.5 right-4 z-10"
+                style={{ animationDelay: '1.3s' }}
+              >
+                10 in 1
+              </span>
             </div>
 
             {/* 10 CHAPTERS */}
@@ -331,8 +371,9 @@ export const ExplorePage: React.FC = () => {
                       style={{ backgroundColor: tool.accentHex, borderColor: tool.accentHex }}
                     />
 
+                    <div className="fn-reveal">
                     <div
-                      className={`sk-card sk-tilt relative overflow-hidden p-6 sm:p-8 ${
+                      className={`sk-card sk-tilt fn-brut relative overflow-hidden p-6 sm:p-8 ${
                         isActive ? 'sk-accent-glow' : ''
                       }`}
                       style={{ ['--accent' as string]: tool.accentHex }}
@@ -348,6 +389,11 @@ export const ExplorePage: React.FC = () => {
                           opacity: isActive ? 0.9 : 0.45,
                         }}
                       />
+
+                      {/* Giant outlined chapter number */}
+                      <span aria-hidden="true" className="fn-ghost-num">
+                        {tool.number}
+                      </span>
 
                       <div className="relative flex items-center justify-between gap-2">
                         <span className="sk-number-pill" style={{ ['--accent' as string]: tool.accentHex }}>
@@ -388,11 +434,8 @@ export const ExplorePage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openTool(tool.route, tool.id)}
-                          className="inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
-                          style={{
-                            backgroundColor: tool.accentHex,
-                            boxShadow: `0 14px 28px -16px ${tool.accentHex}`,
-                          }}
+                          className="fn-cta inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white transition-all duration-300"
+                          style={{ backgroundColor: tool.accentHex }}
                         >
                           {tool.cta}
                           <ArrowRight className="h-4 w-4" />
@@ -402,6 +445,7 @@ export const ExplorePage: React.FC = () => {
                         </span>
                       </div>
                     </div>
+                    </div>
                   </section>
                 );
               })}
@@ -409,11 +453,27 @@ export const ExplorePage: React.FC = () => {
 
             {/* Closing CTA */}
             <section className="py-14">
-              <div className="sk-card relative overflow-hidden p-8 text-center sm:p-10">
+              <div className="fn-reveal">
+              <div
+                className="sk-card fn-brut relative overflow-hidden p-8 text-center sm:p-10"
+                style={{ ['--accent' as string]: '#8b5cf6' }}
+              >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[420px] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500/30 via-violet-500/25 to-cyan-500/30 blur-3xl"
                 />
+                <span
+                  className="fn-badge fn-badge--coral absolute top-4 right-4 z-10"
+                  style={{ animationDelay: '0.3s' }}
+                >
+                  No sign-up
+                </span>
+                <span
+                  className="fn-badge fn-badge--sun fn-badge--r absolute bottom-4 left-4 z-10 hidden sm:inline-flex"
+                  style={{ animationDelay: '0.5s' }}
+                >
+                  Export anytime
+                </span>
                 <BrandLogo size={54} />
                 <h2 className="font-display relative mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
                   Ready to ace your semester?{' '}
@@ -440,17 +500,26 @@ export const ExplorePage: React.FC = () => {
                   </button>
                 </div>
               </div>
+              </div>
             </section>
           </div>
 
           {/* Right column: Single sticky shared 3D viewport on desktop */}
           <div className="hidden lg:col-span-6 lg:block">
             <div className="sticky top-20 flex h-[calc(100dvh-6.5rem)] flex-col justify-center">
-              <div
-                className="sk-glass sk-tilt relative overflow-hidden rounded-3xl p-4 shadow-2xl"
-                onMouseMove={panelTilt.onMouseMove}
-                onMouseLeave={panelTilt.onMouseLeave}
-              >
+              <div className="relative w-full">
+                <span
+                  className="fn-badge fn-badge--coral absolute -top-4 right-6 z-10"
+                  style={{ animationDelay: '1.1s' }}
+                >
+                  Live 3D
+                </span>
+                <div
+                  className="sk-glass sk-tilt fn-brut relative overflow-hidden rounded-3xl p-4"
+                  style={{ ['--accent' as string]: '#6366f1' }}
+                  onMouseMove={panelTilt.onMouseMove}
+                  onMouseLeave={panelTilt.onMouseLeave}
+                >
                 {/* Ambient wash behind the model */}
                 <div
                   aria-hidden="true"
@@ -507,6 +576,7 @@ export const ExplorePage: React.FC = () => {
                     <span className="font-bold text-indigo-600 dark:text-indigo-400">10 / 10 tools</span>
                   )}
                 </div>
+              </div>
               </div>
             </div>
           </div>

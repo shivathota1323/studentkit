@@ -50,9 +50,17 @@ export const ToolsIndexPage: React.FC = () => {
               <LayoutGrid className="h-3.5 w-3.5" />
               The full toolkit
             </p>
-            <h1 className="font-display mt-1.5 text-2xl font-extrabold sm:text-3xl">
-              All 10 <span className="sk-grad-text">StudentKit</span> Tools
-            </h1>
+            <div className="mt-1.5 flex flex-wrap items-center gap-3">
+              <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+                All 10 <span className="sk-grad-text">StudentKit</span> Tools
+              </h1>
+              <span
+                className="fn-badge fn-badge--sun fn-badge--slight"
+                style={{ animationDelay: '0.4s' }}
+              >
+                All free
+              </span>
+            </div>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Every tool saves locally in IndexedDB and works offline.
             </p>
@@ -99,7 +107,7 @@ export const ToolsIndexPage: React.FC = () => {
           return (
             <div
               key={tool.id}
-              className={`sk-card sk-tilt group relative flex flex-col justify-between overflow-hidden p-5 sk-fade-up ${
+              className={`sk-card sk-tilt fn-brut group relative flex flex-col justify-between overflow-hidden p-5 sk-fade-up ${
                 i < 6 ? `sk-d${i + 1}` : ''
               }`}
               style={{ ['--accent' as string]: tool.accentHex }}
@@ -161,11 +169,8 @@ export const ToolsIndexPage: React.FC = () => {
 
               <Link
                 to={tool.route}
-                className="relative mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-white transition-all duration-300 hover:brightness-110"
-                style={{
-                  backgroundColor: tool.accentHex,
-                  boxShadow: `0 14px 28px -18px ${tool.accentHex}`,
-                }}
+                className="fn-cta relative mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-white transition-all duration-300"
+                style={{ backgroundColor: tool.accentHex }}
               >
                 {tool.cta}
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />

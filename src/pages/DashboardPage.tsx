@@ -287,7 +287,7 @@ export const DashboardPage: React.FC = () => {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Link
           to="/tools/focus"
-          className="sk-card sk-tilt flex items-center justify-between p-4"
+          className="sk-card sk-tilt fn-brut flex items-center justify-between p-4"
           style={{ ['--accent' as string]: '#10B981' }}
           onMouseMove={tilt.onMouseMove}
           onMouseLeave={tilt.onMouseLeave}
@@ -307,7 +307,7 @@ export const DashboardPage: React.FC = () => {
 
         <Link
           to="/tools/planner"
-          className="sk-card sk-tilt p-4"
+          className="sk-card sk-tilt fn-brut p-4"
           style={{ ['--accent' as string]: '#4F46E5' }}
           onMouseMove={tilt.onMouseMove}
           onMouseLeave={tilt.onMouseLeave}
@@ -327,7 +327,7 @@ export const DashboardPage: React.FC = () => {
 
         <Link
           to="/tools/cgpa"
-          className="sk-card sk-tilt p-4"
+          className="sk-card sk-tilt fn-brut p-4"
           style={{ ['--accent' as string]: '#6366F1' }}
           onMouseMove={tilt.onMouseMove}
           onMouseLeave={tilt.onMouseLeave}
@@ -350,7 +350,7 @@ export const DashboardPage: React.FC = () => {
 
         <Link
           to="/tools/expenses"
-          className="sk-card sk-tilt p-4"
+          className="sk-card sk-tilt fn-brut p-4"
           style={{ ['--accent' as string]: '#10B981' }}
           onMouseMove={tilt.onMouseMove}
           onMouseLeave={tilt.onMouseLeave}

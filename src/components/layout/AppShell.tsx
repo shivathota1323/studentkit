@@ -94,6 +94,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   if (isExplore) {
     return (
       <div className="min-h-dvh">
+        <div aria-hidden="true" className="fn-topbar" />
         <header className="sk-glass sticky top-0 z-40 border-b border-white/40 dark:border-slate-800/60">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <Link to="/" className="group flex items-center gap-2.5">
@@ -105,7 +106,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               </span>
             </Link>
 
-            <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
               <NavLink
                 to="/"
                 className={({ isActive }) =>
@@ -192,8 +193,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           </div>
         </header>
 
-        <main className="pb-20 md:pb-0">{children}</main>
-        <MobileBottomNav />
+        <main className="pb-20 lg:pb-0">{children}</main>
+        <MobileBottomNav breakpoint="lg" />
         <PwaInstallModal open={installModalOpen} onClose={() => setInstallModalOpen(false)} />
       </div>
     );
@@ -202,6 +203,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   // Productivity Mode & Internal Tool Shell
   return (
     <div className="flex min-h-dvh bg-[var(--sk-bg)]">
+      <div aria-hidden="true" className="fn-topbar" />
       {/* Desktop Sidebar */}
       <aside
         className={`no-print hidden shrink-0 flex-col border-r border-slate-200/80 bg-[var(--sk-surface)] backdrop-blur-xl transition-all duration-300 dark:border-slate-800/80 md:flex ${
@@ -423,7 +425,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   );
 };
 
-const MobileBottomNav: React.FC = () => {
+const MobileBottomNav: React.FC<{ breakpoint?: 'md' | 'lg' }> = ({ breakpoint = 'md' }) => {
   const navItems = [
     { to: '/dashboard', label: 'Home', Icon: Home },
     { to: '/tools/planner', label: 'Planner', Icon: Calendar },
@@ -435,7 +437,9 @@ const MobileBottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Mobile Navigation"
-      className="no-print sk-safe-bottom sk-glass fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/50 dark:border-slate-800/60 md:hidden"
+      className={`no-print sk-safe-bottom sk-glass fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/50 dark:border-slate-800/60 ${
+        breakpoint === 'lg' ? 'lg:hidden' : 'md:hidden'
+      }`}
     >
       {navItems.map(({ to, label, Icon }) => (
         <NavLink
