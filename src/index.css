@@ -578,7 +578,7 @@
 .sk-tilt {
   position: relative;
   transform: perspective(1100px)
-    rotateX(var(--rx, 0deg))
+    rotateX(calc(var(--rx, 0deg) + var(--s3d, 0deg)))
     rotateY(var(--ry, 0deg))
     translateY(var(--ty, 0px));
   transition:
@@ -932,7 +932,15 @@
 .fn-band {
   position: relative;
   transform: rotate(-1.4deg) scaleX(1.07);
-  background: linear-gradient(90deg, #4f46e5, #7c3aed 30%, #06b6d4 62%, #4f46e5);
+  background: linear-gradient(
+    90deg,
+    #ff5d73,
+    #ffd23f 20%,
+    #c6ff3d 42%,
+    #35e0ff 64%,
+    #8b5cf6 84%,
+    #ff5d73
+  );
   background-size: 200% 100%;
   animation: fn-pan 10s linear infinite;
   border-block: 3px solid #0b1020;
@@ -960,8 +968,8 @@
 }
 
 .fn-band-text {
-  color: #ffffff;
-  text-shadow: 0 2px 0 rgba(11, 16, 32, 0.45);
+  color: #0b1020;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* ── Scroll-driven 3D reveal (wrapper around cards) ── */
@@ -987,7 +995,9 @@
 
 /* ── Accent CTA with hard-shadow pop (uses --accent from parent card) ── */
 .fn-cta {
-  box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--accent, #6366f1) 85%, transparent);
+  box-shadow:
+    0 14px 28px -18px color-mix(in srgb, var(--accent, #6366f1) 85%, transparent),
+    0 0 24px -6px color-mix(in srgb, var(--accent, #6366f1) 75%, transparent);
   transition:
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.3s ease,
@@ -1061,10 +1071,117 @@
   left: 0;
   right: 0;
   z-index: 70;
-  height: 4px;
+  height: 6px;
   pointer-events: none;
   background: linear-gradient(90deg, #c6ff3d, #35e0ff, #8b5cf6, #ff5d73, #ffd23f, #c6ff3d);
   background-size: 200% 100%;
   animation: fn-pan 9s linear infinite;
-  box-shadow: 0 1px 8px rgba(79, 70, 229, 0.55);
+  box-shadow:
+    0 2px 14px rgba(139, 92, 246, 0.75),
+    0 0 4px rgba(198, 255, 61, 0.6);
+}
+
+/* ══════════════════════════════════════════════
+   MAX-3D — scroll choreography, rounded universe, richer color
+   ══════════════════════════════════════════════ */
+
+/* ── Scroll-driven rotation for non-tilt elements (3D canvas column, …).
+      .sk-tilt elements compose --s3d inside their own transform instead. ── */
+:not(.sk-tilt)[data-s3d] {
+  transform: perspective(1300px) rotateX(calc(var(--s3d, 0) * 1deg));
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* ── Hero fold: the page tips away as you scroll down ── */
+[data-s3d-hero] {
+  transform: perspective(1500px)
+    rotateX(calc(var(--s3d-h, 0) * 1deg))
+    translateY(var(--s3d-hy, 0px))
+    scale(var(--s3d-hs, 1));
+  transform-origin: 50% 40%;
+  opacity: var(--s3d-ho, 1);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-s3d-hero],
+  :not(.sk-tilt)[data-s3d] {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ── Rounded universe ── */
+.sk-card,
+.fn-brut {
+  border-radius: 26px;
+}
+.sk-btn-primary,
+.sk-btn-ghost,
+.fn-cta {
+  border-radius: 999px;
+}
+.fn-badge,
+.fn-chip3d,
+.fn-band {
+  border-radius: 999px;
+}
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  border-radius: 14px;
+}
+
+/* ── Richer atmosphere (unlayered: overrides the layered body washes) ── */
+body {
+  background-image:
+    radial-gradient(1100px 560px at 8% -10%, rgba(99, 102, 241, 0.3), transparent 62%),
+    radial-gradient(900px 520px at 100% 0%, rgba(34, 211, 238, 0.24), transparent 58%),
+    radial-gradient(1000px 640px at 50% 118%, rgba(139, 92, 246, 0.26), transparent 64%),
+    radial-gradient(760px 420px at 84% 76%, rgba(255, 93, 115, 0.16), transparent 60%);
+}
+.dark body {
+  background-image:
+    radial-gradient(1100px 560px at 8% -10%, rgba(99, 102, 241, 0.42), transparent 62%),
+    radial-gradient(900px 520px at 100% 0%, rgba(53, 224, 255, 0.26), transparent 58%),
+    radial-gradient(1000px 640px at 50% 118%, rgba(168, 85, 247, 0.34), transparent 64%),
+    radial-gradient(760px 420px at 84% 76%, rgba(255, 93, 115, 0.22), transparent 60%);
+}
+
+/* ── Second ticker band running the opposite way ── */
+.fn-band + .fn-band {
+  margin-top: 0.55rem;
+}
+.fn-band--rev {
+  transform: rotate(1.4deg) scaleX(1.07);
+  animation-direction: reverse;
+}
+.fn-band--rev .sk-marquee {
+  animation-direction: reverse;
+}
+
+/* ── Neon energy on cards + primary buttons ── */
+.fn-brut {
+  background-image: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--accent, #6366f1) 9%, transparent),
+    transparent 44%
+  );
+}
+.dark .fn-brut {
+  background-image: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--accent, #6366f1) 16%, transparent),
+    transparent 46%
+  );
+}
+.sk-btn-primary {
+  box-shadow:
+    0 12px 26px -14px rgba(79, 70, 229, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 26px -8px rgba(124, 58, 237, 0.8);
+}
+.sk-btn-primary:hover {
+  background-position: 100% 50%;
 }

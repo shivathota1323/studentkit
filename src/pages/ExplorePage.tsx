@@ -160,6 +160,7 @@ export const ExplorePage: React.FC = () => {
             {/* HERO */}
             <section
               ref={setSectionRef('hero')}
+              data-s3d-hero=""
               className="relative flex min-h-[calc(100dvh-4.5rem)] flex-col justify-center py-12"
             >
               {/* Funk blobs + dot grid behind the hero */}
@@ -339,6 +340,12 @@ export const ExplorePage: React.FC = () => {
                   <span className="flex shrink-0 pr-10">{TICKER_TEXT}  ✦</span>
                 </div>
               </div>
+              <div className="fn-band fn-band--rev overflow-hidden py-3">
+                <div className="fn-band-text sk-marquee px-4 text-[12.5px] font-black tracking-[0.24em] uppercase">
+                  <span className="flex shrink-0 pr-10">{TICKER_TEXT}  ✦</span>
+                  <span className="flex shrink-0 pr-10">{TICKER_TEXT}  ✦</span>
+                </div>
+              </div>
               <span
                 className="fn-badge fn-badge--cyan fn-badge--r absolute top-1.5 right-4 z-10"
                 style={{ animationDelay: '1.3s' }}
@@ -373,6 +380,7 @@ export const ExplorePage: React.FC = () => {
 
                     <div className="fn-reveal">
                     <div
+                      data-s3d=""
                       className={`sk-card sk-tilt fn-brut relative overflow-hidden p-6 sm:p-8 ${
                         isActive ? 'sk-accent-glow' : ''
                       }`}
@@ -455,6 +463,7 @@ export const ExplorePage: React.FC = () => {
             <section className="py-14">
               <div className="fn-reveal">
               <div
+                data-s3d=""
                 className="sk-card fn-brut relative overflow-hidden p-8 text-center sm:p-10"
                 style={{ ['--accent' as string]: '#8b5cf6' }}
               >
@@ -505,7 +514,7 @@ export const ExplorePage: React.FC = () => {
           </div>
 
           {/* Right column: Single sticky shared 3D viewport on desktop */}
-          <div className="hidden lg:col-span-6 lg:block">
+          <div data-s3d="" className="hidden lg:col-span-6 lg:block">
             <div className="sticky top-20 flex h-[calc(100dvh-6.5rem)] flex-col justify-center">
               <div className="relative w-full">
                 <span

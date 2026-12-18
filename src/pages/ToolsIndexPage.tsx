@@ -107,6 +107,7 @@ export const ToolsIndexPage: React.FC = () => {
           return (
             <div
               key={tool.id}
+              data-s3d=""
               className={`sk-card sk-tilt fn-brut group relative flex flex-col justify-between overflow-hidden p-5 sk-fade-up ${
                 i < 6 ? `sk-d${i + 1}` : ''
               }`}

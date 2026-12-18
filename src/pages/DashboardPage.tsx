@@ -287,6 +287,7 @@ export const DashboardPage: React.FC = () => {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Link
           to="/tools/focus"
+          data-s3d=""
           className="sk-card sk-tilt fn-brut flex items-center justify-between p-4"
           style={{ ['--accent' as string]: '#10B981' }}
           onMouseMove={tilt.onMouseMove}
@@ -307,6 +308,7 @@ export const DashboardPage: React.FC = () => {
 
         <Link
           to="/tools/planner"
+          data-s3d=""
           className="sk-card sk-tilt fn-brut p-4"
           style={{ ['--accent' as string]: '#4F46E5' }}
           onMouseMove={tilt.onMouseMove}
@@ -327,6 +329,7 @@ export const DashboardPage: React.FC = () => {
 
         <Link
           to="/tools/cgpa"
+          data-s3d=""
           className="sk-card sk-tilt fn-brut p-4"
           style={{ ['--accent' as string]: '#6366F1' }}
           onMouseMove={tilt.onMouseMove}
@@ -350,6 +353,7 @@ export const DashboardPage: React.FC = () => {
 
         <Link
           to="/tools/expenses"
+          data-s3d=""
           className="sk-card sk-tilt fn-brut p-4"
           style={{ ['--accent' as string]: '#10B981' }}
           onMouseMove={tilt.onMouseMove}

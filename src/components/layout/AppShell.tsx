@@ -35,6 +35,7 @@ import { BrandLogo } from '@/components/common/BrandLogo';
 import { SyncStatusPill } from '@/components/common/CommonUI';
 import { PwaInstallModal } from '@/components/common/PwaInstallModal';
 import { formatTimerDisplay } from '@/utils/timer';
+import { useFnScroll3d } from '@/utils/scroll3d';
 
 const TOOL_ICONS: Record<ToolId, React.ComponentType<{ className?: string }>> = {
   planner: Calendar,
@@ -77,6 +78,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const [installModalOpen, setInstallModalOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  useFnScroll3d();
 
   const isExplore = location.pathname === '/';
   const activeTool = TOOLS_META.find((t) => location.pathname.startsWith(t.route));
