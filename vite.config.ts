@@ -21,7 +21,11 @@ export default defineConfig({
       },
     },
     VitePWA({
-      registerType: 'prompt',
+      // Auto-update: the new service worker takes over immediately and the
+      // page reloads, so users can never get stuck on a stale cached shell
+      // (the old 'prompt' mode showed an update banner only in the dashboard
+      // shell, leaving the Explore page stuck on old cached files forever).
+      registerType: 'autoUpdate',
       includeAssets: [
         'favicon.svg',
         'og-image.svg',
@@ -69,6 +73,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,mjs}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+        cleanupOutdatedCaches: true,
         navigateFallback: `${basePath}index.html`,
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
