@@ -23,6 +23,8 @@ import {
   Timer,
   User,
   UserCheck,
+  Volume2,
+  VolumeX,
   Wallet,
   Clock,
   FileUser,
@@ -30,6 +32,7 @@ import {
 import { TOOL_BY_ID, TOOLS_META } from '@/constants/tools';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
+import { useTimeTravel } from '@/context/TimeTravelContext';
 import type { ToolId } from '@/types';
 import { BrandLogo } from '@/components/common/BrandLogo';
 import { SyncStatusPill } from '@/components/common/CommonUI';
@@ -56,6 +59,7 @@ export const ToolIcon: React.FC<{ toolId: ToolId; className?: string }> = ({ too
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
+    preferences,
     updatePrefs,
     setCommandPaletteOpen,
     setQuickAddOpen,
@@ -66,6 +70,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     remainingSeconds,
   } = useApp();
   const { cloudConfigured, user } = useAuth();
+  const { launchTool, replayPortal } = useTimeTravel();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [installModalOpen, setInstallModalOpen] = useState(false);
   const location = useLocation();
@@ -77,6 +82,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const toggleTheme = () => {
     const isDarkNow = document.documentElement.classList.contains('dark');
     void updatePrefs({ theme: isDarkNow ? 'light' : 'dark' });
+  };
+
+  const toggleSound = () => {
+    void updatePrefs({ soundEnabled: !preferences.soundEnabled });
   };
 
   const handleBackToExplore = () => {
@@ -151,6 +160,20 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   Install App
                 </button>
               )}
+
+              <button
+                type="button"
+                onClick={toggleSound}
+                aria-label={preferences.soundEnabled ? 'Mute warp sound effects' : 'Enable warp sound effects'}
+                title={preferences.soundEnabled ? 'Sound FX: ON' : 'Sound FX: OFF'}
+                className={`flex min-h-10 min-w-10 items-center justify-center rounded-xl border transition ${
+                  preferences.soundEnabled
+                    ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-600 dark:text-cyan-300'
+                    : 'border-slate-200 text-slate-500 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-800'
+                }`}
+              >
+                {preferences.soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+              </button>
 
               <button
                 type="button"
@@ -246,23 +269,27 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 </p>
               )}
               <div className="space-y-0.5">
-                {TOOLS_META.filter((t) => t.category === group).map((tool) => (
-                  <NavLink
-                    key={tool.id}
-                    to={tool.route}
-                    title={tool.name}
-                    className={({ isActive }) =>
-                      `flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition ${
+                {TOOLS_META.filter((t) => t.category === group).map((tool) => {
+                  const isActive = location.pathname.startsWith(tool.route);
+                  return (
+                    <button
+                      key={tool.id}
+                      type="button"
+                      onClick={() => {
+                        if (!isActive) launchTool(tool.id);
+                      }}
+                      title={tool.name}
+                      className={`flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium transition ${
                         isActive
                           ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300'
                           : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
-                      }`
-                    }
-                  >
-                    <ToolIcon toolId={tool.id} className="h-4 w-4 shrink-0" />
-                    {!sidebarCollapsed && <span className="truncate">{tool.shortName}</span>}
-                  </NavLink>
-                ))}
+                      }`}
+                    >
+                      <ToolIcon toolId={tool.id} className="h-4 w-4 shrink-0" />
+                      {!sidebarCollapsed && <span className="truncate">{tool.shortName}</span>}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -334,10 +361,19 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
             {activeTool && (
               <div className="hidden items-center gap-2 pl-2 sm:flex">
-                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                <span className="text-xs font-bold" style={{ color: activeTool.accentHex }}>
                   {activeTool.number}
                 </span>
                 <span className="truncate text-sm font-bold">{activeTool.name}</span>
+                <button
+                  type="button"
+                  onClick={() => replayPortal(activeTool.id)}
+                  title="Replay Time-Travel cinematic animation"
+                  className="ml-1 inline-flex items-center gap-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[10px] font-bold text-indigo-700 transition hover:bg-indigo-600 hover:text-white dark:text-cyan-300"
+                >
+                  <Sparkles className="h-3 w-3" />
+                  Replay Warp
+                </button>
               </div>
             )}
           </div>
@@ -390,6 +426,20 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
             <button
               type="button"
+              onClick={toggleSound}
+              aria-label={preferences.soundEnabled ? 'Mute warp sound effects' : 'Enable warp sound effects'}
+              title={preferences.soundEnabled ? 'Sound FX: ON' : 'Sound FX: OFF'}
+              className={`flex min-h-10 min-w-10 items-center justify-center rounded-xl border transition ${
+                preferences.soundEnabled
+                  ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-600 dark:text-cyan-300'
+                  : 'border-slate-200 text-slate-500 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-800'
+              }`}
+            >
+              {preferences.soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            </button>
+
+            <button
+              type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
               className="flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
@@ -412,10 +462,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 };
 
 const MobileBottomNav: React.FC = () => {
-  const navItems = [
+  const { launchTool } = useTimeTravel();
+  const location = useLocation();
+  const navItems: { to: string; label: string; Icon: React.ComponentType<{ className?: string }>; toolId?: ToolId }[] = [
     { to: '/dashboard', label: 'Home', Icon: Home },
-    { to: '/tools/planner', label: 'Planner', Icon: Calendar },
-    { to: '/tools/focus', label: 'Focus', Icon: Timer },
+    { to: '/tools/planner', label: 'Planner', Icon: Calendar, toolId: 'planner' },
+    { to: '/tools/focus', label: 'Focus', Icon: Timer, toolId: 'focus' },
     { to: '/tools', label: 'All Tools', Icon: Grid },
     { to: '/settings', label: 'Settings', Icon: Settings },
   ];
@@ -425,22 +477,44 @@ const MobileBottomNav: React.FC = () => {
       aria-label="Mobile Navigation"
       className="no-print sk-safe-bottom fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-[var(--sk-surface)]/95 backdrop-blur-md dark:border-slate-800 md:hidden"
     >
-      {navItems.map(({ to, label, Icon }) => (
-        <NavLink
-          key={to}
-          to={to}
-          className={({ isActive }) =>
-            `flex min-h-13 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium ${
-              isActive
-                ? 'text-indigo-600 dark:text-indigo-400'
-                : 'text-slate-500 dark:text-slate-400'
-            }`
-          }
-        >
-          <Icon className="h-5 w-5" />
-          <span>{label}</span>
-        </NavLink>
-      ))}
+      {navItems.map(({ to, label, Icon, toolId }) => {
+        if (toolId) {
+          const isActive = location.pathname.startsWith(to);
+          return (
+            <button
+              key={to}
+              type="button"
+              onClick={() => {
+                if (!isActive) launchTool(toolId);
+              }}
+              className={`flex min-h-13 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium ${
+                isActive
+                  ? 'text-indigo-600 dark:text-indigo-400'
+                  : 'text-slate-500 dark:text-slate-400'
+              }`}
+            >
+              <Icon className="h-5 w-5" />
+              <span>{label}</span>
+            </button>
+          );
+        }
+        return (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              `flex min-h-13 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium ${
+                isActive
+                  ? 'text-indigo-600 dark:text-indigo-400'
+                  : 'text-slate-500 dark:text-slate-400'
+              }`
+            }
+          >
+            <Icon className="h-5 w-5" />
+            <span>{label}</span>
+          </NavLink>
+        );
+      })}
     </nav>
   );
 };

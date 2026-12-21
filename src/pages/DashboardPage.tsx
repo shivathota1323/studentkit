@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { format, subDays } from 'date-fns';
 import {
   AlertTriangle,
@@ -17,6 +17,7 @@ import {
 import { TOOL_BY_ID, TOOLS_META } from '@/constants/tools';
 import { db } from '@/db/database';
 import { useApp } from '@/context/AppContext';
+import { useTimeTravel } from '@/context/TimeTravelContext';
 import type {
   AttendanceSubjectStats,
   Exam,
@@ -36,7 +37,7 @@ import { ToolIcon } from '@/components/layout/AppShell';
 
 export const DashboardPage: React.FC = () => {
   const { preferences, setQuickAddOpen, updatePrefs } = useApp();
-  const navigate = useNavigate();
+  const { launchTool } = useTimeTravel();
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [tasks, setTasks] = useState<StudyTask[]>([]);
@@ -231,7 +232,7 @@ export const DashboardPage: React.FC = () => {
           {lastToolMeta && (
             <button
               type="button"
-              onClick={() => navigate(lastToolMeta.route)}
+              onClick={() => launchTool(lastToolMeta.id)}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 text-xs font-bold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300"
             >
               <Play className="h-3.5 w-3.5" />
@@ -320,13 +321,15 @@ export const DashboardPage: React.FC = () => {
           {TOOLS_META.map((tool) => {
             const isFav = preferences.favoriteTools.includes(tool.id);
             return (
-              <Link
+              <button
                 key={tool.id}
-                to={tool.route}
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 transition hover:border-indigo-400 hover:bg-indigo-50/40 dark:border-slate-800 dark:hover:bg-indigo-950/30"
+                type="button"
+                onClick={() => launchTool(tool.id)}
+                className="sk-bento-card sk-glass flex items-center gap-2.5 rounded-2xl p-3 text-left transition hover:border-indigo-400"
+                style={{ borderColor: isFav ? `${tool.accentHex}55` : undefined }}
               >
                 <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-md"
                   style={{ backgroundColor: tool.accentHex }}
                 >
                   <ToolIcon toolId={tool.id} className="h-4 w-4" />
@@ -337,7 +340,7 @@ export const DashboardPage: React.FC = () => {
                     {isFav ? '★ Favorite' : tool.category}
                   </p>
                 </div>
-              </Link>
+              </button>
             );
           })}
         </div>

@@ -48,7 +48,7 @@ export function createDefaultPreferences(now = new Date()): UserPreferences {
     currency: 'INR',
     dateFormat: 'MMM d, yyyy',
     weekStartsOn: 1,
-    theme: 'system',
+    theme: 'dark',
     visualQuality: 'full-3d',
     startupScreen: 'explore',
     browserNotifications: false,

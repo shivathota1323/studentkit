@@ -4,7 +4,8 @@ import { ArrowRight, BookOpen, Calendar, CheckSquare, FileText, Search, Settings
 import { TOOLS_META } from '@/constants/tools';
 import { db } from '@/db/database';
 import { useApp } from '@/context/AppContext';
-import type { Exam, FlashcardDeck, SavedResume, StudyTask, Subject } from '@/types';
+import { useTimeTravel } from '@/context/TimeTravelContext';
+import type { Exam, FlashcardDeck, SavedResume, StudyTask, Subject, ToolId } from '@/types';
 
 interface SearchResultItem {
   id: string;
@@ -12,10 +13,12 @@ interface SearchResultItem {
   title: string;
   subtitle?: string;
   route: string;
+  toolId?: ToolId;
 }
 
 export const CommandPalette: React.FC = () => {
   const { commandPaletteOpen, setCommandPaletteOpen, setQuickAddOpen } = useApp();
+  const { launchTool } = useTimeTravel();
   const [query, setQuery] = useState('');
   const [records, setRecords] = useState<{
     subjects: Subject[];
@@ -49,6 +52,7 @@ export const CommandPalette: React.FC = () => {
         title: `${t.number} · ${t.name}`,
         subtitle: t.description,
         route: t.route,
+        toolId: t.id,
       })),
       { id: 'nav-dashboard', group: 'Navigation', title: 'Productivity Dashboard', route: '/dashboard' },
       { id: 'nav-explore', group: 'Navigation', title: 'Explore 3D Showcase', route: '/' },
@@ -157,7 +161,8 @@ export const CommandPalette: React.FC = () => {
                 type="button"
                 onClick={() => {
                   setCommandPaletteOpen(false);
-                  navigate(item.route);
+                  if (item.toolId) launchTool(item.toolId);
+                  else navigate(item.route);
                 }}
                 className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-slate-100 dark:hover:bg-slate-800/70"
               >

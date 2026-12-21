@@ -1,13 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Search, Star } from 'lucide-react';
+import { ArrowRight, Search, Sparkles, Star } from 'lucide-react';
 import { TOOLS_META } from '@/constants/tools';
 import { useApp } from '@/context/AppContext';
+import { useTimeTravel } from '@/context/TimeTravelContext';
 import { ToolIcon } from '@/components/layout/AppShell';
 import type { ToolId } from '@/types';
 
 export const ToolsIndexPage: React.FC = () => {
   const { preferences, updatePrefs } = useApp();
+  const { launchTool } = useTimeTravel();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'All' | 'Study' | 'Academics' | 'Utilities'>('All');
 
@@ -73,7 +74,11 @@ export const ToolsIndexPage: React.FC = () => {
         {filtered.map((tool) => {
           const isFav = preferences.favoriteTools.includes(tool.id);
           return (
-            <div key={tool.id} className="sk-card flex flex-col justify-between p-5">
+            <div
+              key={tool.id}
+              className="sk-bento-card sk-glass flex flex-col justify-between rounded-3xl p-5"
+              style={{ borderColor: `${tool.accentHex}38` }}
+            >
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -106,13 +111,16 @@ export const ToolsIndexPage: React.FC = () => {
                 <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{tool.description}</p>
               </div>
 
-              <Link
-                to={tool.route}
-                className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-600"
+              <button
+                type="button"
+                onClick={() => launchTool(tool.id)}
+                className="group mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold text-white shadow-lg transition hover:scale-[1.02]"
+                style={{ backgroundColor: tool.accentHex }}
               >
+                <Sparkles className="h-3.5 w-3.5 transition group-hover:rotate-12" />
                 {tool.cta}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+              </button>
             </div>
           );
         })}

@@ -2,6 +2,8 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { AppProvider, useApp } from '@/context/AppContext';
 import { AuthProvider } from '@/context/AuthContext';
+import { TimeTravelProvider } from '@/context/TimeTravelContext';
+import { TimeTravelPortal } from '@/components/cinematic/TimeTravelPortal';
 import { AppShell } from '@/components/layout/AppShell';
 import { ErrorBoundary, LoadingScreen, ToastContainer } from '@/components/common/CommonUI';
 import { WelcomeModal } from '@/components/common/WelcomeModal';
@@ -87,36 +89,39 @@ export const App: React.FC = () => {
       <AuthProvider>
         <AppProvider>
           <BrowserRouter basename={basename}>
-            <StartupRedirectHandler />
-            <AppShell>
-              <Suspense fallback={<LoadingScreen />}>
-                <Routes>
-                  <Route path="/" element={<ExplorePage />} />
-                  <Route path="/explore" element={<Navigate to="/" replace />} />
-                  <Route path="/dashboard" element={<DashboardPage />} />
-                  <Route path="/tools" element={<ToolsIndexPage />} />
-                  <Route path="/tools/planner" element={<StudyPlannerPage />} />
-                  <Route path="/tools/exams" element={<ExamCountdownPage />} />
-                  <Route path="/tools/focus" element={<FocusTimerPage />} />
-                  <Route path="/tools/attendance" element={<AttendancePage />} />
-                  <Route path="/tools/cgpa" element={<CgpaPage />} />
-                  <Route path="/tools/flashcards" element={<QuizFlashcardsPage />} />
-                  <Route path="/tools/math" element={<MathToolkitPage />} />
-                  <Route path="/tools/pdf" element={<PdfToolkitPage />} />
-                  <Route path="/tools/resume" element={<ResumeBuilderPage />} />
-                  <Route path="/tools/expenses" element={<ExpenseTrackerPage />} />
-                  <Route path="/settings" element={<SettingsPage />} />
-                  <Route path="/auth" element={<AuthPage />} />
-                  <Route path="/offline" element={<OfflineFallbackPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-              </Suspense>
-            </AppShell>
-            <WelcomeModal />
-            <CommandPalette />
-            <QuickAddModal />
-            <GuestExpiredBanner />
-            <ToastContainer />
+            <TimeTravelProvider>
+              <StartupRedirectHandler />
+              <AppShell>
+                <Suspense fallback={<LoadingScreen />}>
+                  <Routes>
+                    <Route path="/" element={<ExplorePage />} />
+                    <Route path="/explore" element={<Navigate to="/" replace />} />
+                    <Route path="/dashboard" element={<DashboardPage />} />
+                    <Route path="/tools" element={<ToolsIndexPage />} />
+                    <Route path="/tools/planner" element={<StudyPlannerPage />} />
+                    <Route path="/tools/exams" element={<ExamCountdownPage />} />
+                    <Route path="/tools/focus" element={<FocusTimerPage />} />
+                    <Route path="/tools/attendance" element={<AttendancePage />} />
+                    <Route path="/tools/cgpa" element={<CgpaPage />} />
+                    <Route path="/tools/flashcards" element={<QuizFlashcardsPage />} />
+                    <Route path="/tools/math" element={<MathToolkitPage />} />
+                    <Route path="/tools/pdf" element={<PdfToolkitPage />} />
+                    <Route path="/tools/resume" element={<ResumeBuilderPage />} />
+                    <Route path="/tools/expenses" element={<ExpenseTrackerPage />} />
+                    <Route path="/settings" element={<SettingsPage />} />
+                    <Route path="/auth" element={<AuthPage />} />
+                    <Route path="/offline" element={<OfflineFallbackPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Routes>
+                </Suspense>
+              </AppShell>
+              <TimeTravelPortal />
+              <WelcomeModal />
+              <CommandPalette />
+              <QuickAddModal />
+              <GuestExpiredBanner />
+              <ToastContainer />
+            </TimeTravelProvider>
           </BrowserRouter>
         </AppProvider>
       </AuthProvider>

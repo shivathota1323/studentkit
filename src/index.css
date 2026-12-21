@@ -11,24 +11,29 @@
 
 @layer base {
   :root {
-    --sk-bg: #f8fafc;
-    --sk-surface: #ffffff;
-    --sk-surface-muted: #f1f5f9;
-    --sk-border: #e2e8f0;
-    --sk-text: #0f172a;
+    --sk-bg: #f4f6fb;
+    --sk-surface: rgba(255, 255, 255, 0.82);
+    --sk-surface-solid: #ffffff;
+    --sk-surface-muted: #eef2f9;
+    --sk-border: rgba(15, 23, 42, 0.1);
+    --sk-border-strong: rgba(79, 70, 229, 0.28);
+    --sk-text: #0b1020;
     --sk-text-muted: #475569;
     --sk-primary: #4f46e5;
     --sk-secondary: #0d9488;
     --sk-success: #16a34a;
     --sk-warning: #d97706;
     --sk-error: #dc2626;
+    --sk-glow-opacity: 0.16;
   }
 
   .dark {
-    --sk-bg: #080b14;
-    --sk-surface: #101625;
-    --sk-surface-muted: #172036;
-    --sk-border: #1e293b;
+    --sk-bg: #050711;
+    --sk-surface: rgba(13, 19, 36, 0.76);
+    --sk-surface-solid: #0d1324;
+    --sk-surface-muted: rgba(23, 32, 58, 0.75);
+    --sk-border: rgba(148, 163, 184, 0.14);
+    --sk-border-strong: rgba(129, 140, 248, 0.42);
     --sk-text: #f8fafc;
     --sk-text-muted: #94a3b8;
     --sk-primary: #818cf8;
@@ -36,6 +41,7 @@
     --sk-success: #34d399;
     --sk-warning: #fbbf24;
     --sk-error: #f87171;
+    --sk-glow-opacity: 0.34;
   }
 
   html {
@@ -80,10 +86,115 @@
   transition-duration: 0.01ms !important;
 }
 
+/* =====================================================================
+   Surface & Design Language Tokens
+   ===================================================================== */
 .sk-card {
   background-color: var(--sk-surface);
   border: 1px solid var(--sk-border);
-  border-radius: 1rem;
+  border-radius: 1.15rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.sk-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(241, 245, 255, 0.72) 100%
+  );
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 12px 40px -18px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dark .sk-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 27, 50, 0.82) 0%,
+    rgba(8, 12, 24, 0.76) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    0 18px 50px -20px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Architectural Grid Background */
+.sk-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(79, 70, 229, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 70, 229, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .sk-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(129, 140, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Soft radial mask for background grids */
+.sk-mask-radial {
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+}
+
+/* Neumorphic tactile dial surface */
+.sk-neo-dial {
+  background: linear-gradient(145deg, #f8faff, #e4e9f5);
+  box-shadow:
+    8px 8px 20px rgba(15, 23, 42, 0.09),
+    -8px -8px 20px rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dark .sk-neo-dial {
+  background: linear-gradient(145deg, #131c33, #090e1c);
+  box-shadow:
+    10px 10px 26px rgba(0, 0, 0, 0.65),
+    -6px -6px 18px rgba(56, 75, 130, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Blueprint drafting grid */
+.sk-blueprint-bg {
+  background-color: rgba(30, 58, 138, 0.06);
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.dark .sk-blueprint-bg {
+  background-color: rgba(15, 23, 60, 0.55);
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Holographic Gradient Text */
+.sk-text-aurora {
+  background: linear-gradient(110deg, #4f46e5 0%, #06b6d4 35%, #a855f7 70%, #10b981 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sk-shimmer 7s linear infinite;
+}
+
+.dark .sk-text-aurora {
+  background: linear-gradient(110deg, #818cf8 0%, #22d3ee 32%, #e879f9 66%, #34d399 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sk-shimmer 7s linear infinite;
 }
 
 .sk-safe-bottom {
@@ -96,14 +207,133 @@
 }
 .sk-preserve-3d {
   transform-style: preserve-3d;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sk-backface-hidden {
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 .sk-rotate-y-180 {
   transform: rotateY(180deg);
 }
+
+/* 3D Helical Rolling Cylinder Utilities */
+.sk-cylinder-viewport {
+  perspective: 1650px;
+  perspective-origin: 50% 48%;
+}
+.sk-cylinder-drum {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.sk-cylinder-face {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+/* Subtle scanline sweep (used on Resume Blueprint & Time-Travel HUD) */
+.sk-scanline {
+  position: relative;
+  overflow: hidden;
+}
+.sk-scanline::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: -40%;
+  height: 40%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(56, 189, 248, 0.22),
+    transparent
+  );
+  animation: sk-scan-sweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Subtle animated border glow on hover */
+.sk-bento-card {
+  position: relative;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease;
+}
+.sk-bento-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Keyframes */
+@keyframes sk-shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+@keyframes sk-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.2deg); }
+}
+
+@keyframes sk-float-slow {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(28px, -22px) scale(1.06); }
+  66% { transform: translate(-24px, 16px) scale(0.96); }
+}
+
+@keyframes sk-scan-sweep {
+  0% { top: -40%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: 120%; opacity: 0; }
+}
+
+@keyframes sk-marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes sk-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sk-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes sk-portal-iris {
+  0% { transform: scale(0.25); opacity: 0; }
+  22% { transform: scale(1); opacity: 1; }
+  78% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes sk-portal-flash {
+  0% { opacity: 0; }
+  18% { opacity: 0.7; }
+  45% { opacity: 0.15; }
+  76% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+@keyframes sk-portal-text-in {
+  0% { opacity: 0; transform: translateY(20px) scale(0.92); filter: blur(10px); }
+  24% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+  80% { opacity: 1; transform: translateY(0) scale(1.04); filter: blur(0px); }
+  100% { opacity: 0; transform: translateY(-16px) scale(1.18); filter: blur(8px); }
+}
+
+.animate-sk-float { animation: sk-float 5.5s ease-in-out infinite; }
+.animate-sk-float-slow { animation: sk-float-slow 16s ease-in-out infinite; }
+.animate-sk-marquee { animation: sk-marquee 30s linear infinite; }
+.animate-sk-spin-slow { animation: sk-spin-slow 14s linear infinite; }
+.animate-sk-spin-reverse { animation: sk-spin-reverse 9s linear infinite; }
+.animate-sk-portal-iris { animation: sk-portal-iris 1.55s cubic-bezier(0.7, 0, 0.25, 1) forwards; }
+.animate-sk-portal-flash { animation: sk-portal-flash 1.55s ease-in-out forwards; }
+.animate-sk-portal-text { animation: sk-portal-text-in 1.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
 /* Print optimization for Resume & Academic Summary */
 @media print {
