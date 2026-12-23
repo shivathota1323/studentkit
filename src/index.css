@@ -335,6 +335,91 @@
 .animate-sk-portal-flash { animation: sk-portal-flash 1.55s ease-in-out forwards; }
 .animate-sk-portal-text { animation: sk-portal-text-in 1.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
+/* Shared compatibility classes used by WelcomeModal & CommonUI */
+@keyframes sk-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sk-pulse-ring {
+  0% { transform: scale(0.72); opacity: 0.75; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+.sk-float {
+  display: inline-flex;
+  animation: sk-float 5.5s ease-in-out infinite;
+}
+
+.sk-grad-text {
+  background: linear-gradient(110deg, #4f46e5, #06b6d4, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .sk-grad-text {
+  background: linear-gradient(110deg, #818cf8, #22d3ee, #e879f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sk-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  color: #fff;
+  background: var(--accent, #4f46e5);
+  box-shadow: 0 8px 18px -8px var(--accent, #4f46e5);
+}
+
+.sk-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(120deg, #4f46e5, #7c3aed, #06b6d4);
+  background-size: 180% auto;
+  box-shadow: 0 12px 26px -10px rgba(79, 70, 229, 0.7);
+  transition: transform 0.2s ease, background-position 0.35s ease, box-shadow 0.25s ease;
+}
+.sk-btn-primary:hover {
+  transform: translateY(-1px);
+  background-position: right center;
+}
+
+.sk-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border: 1px solid var(--sk-border);
+  background: var(--sk-surface);
+  color: var(--sk-text);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.sk-btn-ghost:hover {
+  border-color: var(--sk-border-strong);
+}
+
+.sk-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(99, 102, 241, 0.55);
+  animation: sk-pulse-ring 1.9s ease-out infinite;
+}
+.sk-loader-ring.delay {
+  animation-delay: 0.95s;
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
 /* Print optimization for Resume & Academic Summary */
 @media print {
   .no-print {

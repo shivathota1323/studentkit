@@ -7,6 +7,10 @@ async function dismissWelcomeIfShown(page: import('@playwright/test').Page) {
   try {
     await guestBtn.waitFor({ state: 'visible', timeout: 3000 });
     await guestBtn.click();
+    // Dismissal persists to IndexedDB asynchronously — wait for the dialog to
+    // close and the prefs write to commit before any navigation reloads the page.
+    await page.locator('[role="dialog"]').waitFor({ state: 'detached', timeout: 3000 });
+    await page.waitForTimeout(250);
   } catch {
     // Already dismissed
   }
@@ -24,19 +28,14 @@ test.describe('StudentKit E2E & Responsive Verification', () => {
     await expect(page.getByRole('heading', { name: /Welcome to StudentKit!/i })).toBeVisible();
     await dismissWelcomeIfShown(page);
 
-    await expect(page.getByRole('heading', { name: /Your Entire Student Life/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Every Tool\. Every UI\./i })).toBeVisible();
     await page.screenshot({ path: `${SCREENSHOT_DIR}/explore-desktop.png` });
 
-    // Scroll down to PDF Toolkit chapter (08 / 10)
-    const pdfHeading = page.getByText('Take Control of Your Documents.');
-    await pdfHeading.scrollIntoViewIfNeeded();
-    await expect(pdfHeading).toBeVisible();
-
-    // Open PDF Toolkit and return via Back to StudentKit
-    await page.getByRole('button', { name: /Manage PDFs/i }).click();
-    await expect(page.getByRole('heading', { name: 'PDF Toolkit' })).toBeVisible();
+    // Open PDF Toolkit via the cylinder or showcase directory and return via Back to StudentKit
+    await page.getByRole('button', { name: /08 · Prism Stack|Manage PDFs/i }).first().click();
+    await expect(page.getByRole('heading', { name: 'PDF Toolkit' })).toBeVisible({ timeout: 5000 });
     await page.getByRole('button', { name: /Back to StudentKit/i }).click();
-    await expect(page.getByRole('heading', { name: /Your Entire Student Life/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Every Tool\. Every UI\./i })).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
   });
